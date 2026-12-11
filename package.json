@@ -1,0 +1,51 @@
+{
+  "name": "cover-generator",
+  "productName": "Cover Generator",
+  "version": "0.1.0",
+  "description": "Offline desktop tool for printable CD inserts, CD tray cards and cassette J-cards",
+  "main": "src/main/main.js",
+  "desktopName": "org.shoellein.CoverGenerator.desktop",
+  "type": "module",
+  "license": "MIT",
+  "author": "Simon Hoellein",
+  "scripts": {
+    "postinstall": "install-electron",
+    "start": "electron .",
+    "test": "node --test test/",
+    "dist": "electron-builder --linux AppImage"
+  },
+  "build": {
+    "appId": "org.shoellein.CoverGenerator",
+    "productName": "Cover Generator",
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "linux": {
+      "target": "AppImage",
+      "category": "Graphics",
+      "icon": "src/assets/icon.png",
+      "executableName": "cover-generator",
+      "syncDesktopName": true
+    }
+  },
+  "dependencies": {
+    "@fontsource/anton": "^5.3.1",
+    "@fontsource/archivo-black": "^5.3.1",
+    "@fontsource/bebas-neue": "^5.3.1",
+    "@fontsource/caveat": "^5.3.1",
+    "@fontsource/courier-prime": "^5.3.1",
+    "@fontsource/inter": "^5.3.1",
+    "@fontsource/libre-baskerville": "^5.3.1",
+    "@fontsource/oswald": "^5.3.1",
+    "@fontsource/permanent-marker": "^5.3.1",
+    "@fontsource/playfair-display": "^5.3.1",
+    "@fontsource/space-mono": "^5.3.1",
+    "@fontsource/special-elite": "^5.3.1",
+    "font-list": "^2.1.0"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  }
+}

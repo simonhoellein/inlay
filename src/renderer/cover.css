@@ -1,0 +1,498 @@
+/* Styles for the printed cover sheets. Shared by the preview and the PDF page. */
+
+.sheet {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--body-font);
+  font-weight: var(--body-weight);
+  line-height: 1.25;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  text-rendering: geometricPrecision;
+}
+
+.sheet *,
+.sheet *::before,
+.sheet *::after {
+  box-sizing: border-box;
+}
+
+.bg-layer {
+  position: absolute;
+  inset: 0;
+  background: var(--bg);
+}
+
+.bg-layer.gradient {
+  background: linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+}
+
+.bg-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--bg);
+}
+
+.panel {
+  position: absolute;
+}
+
+.panel-layers,
+.panel-content {
+  position: absolute;
+  inset: 0;
+}
+
+.panel-content {
+  overflow: hidden;
+}
+
+.spine-bg {
+  position: absolute;
+  background: var(--spine-bg);
+}
+
+/* Artwork */
+
+.art-box {
+  position: absolute;
+  overflow: hidden;
+}
+
+.art-box img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Titles */
+
+.title-block .artist,
+.spine-line .sp-artist,
+.side-head,
+.tracklist li.heading {
+  font-family: var(--title-font);
+  font-weight: var(--title-weight);
+  text-transform: var(--title-transform);
+  letter-spacing: var(--title-spacing);
+}
+
+.title-block .album {
+  color: var(--accent);
+}
+
+.title-block.small {
+  flex: 0 0 auto;
+  font-size: calc(var(--title-size) * 0.62);
+  line-height: 1.1;
+}
+
+.title-block.small .album {
+  font-size: 0.7em;
+  margin-top: 0.15em;
+}
+
+.front-title {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4mm 5mm;
+  overflow: hidden;
+  text-align: center;
+  line-height: 1.05;
+}
+
+.front-title .album {
+  margin-top: 0.3em;
+  font-size: 0.55em;
+}
+
+/* Text panels */
+
+.pad {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5mm;
+  padding: 7mm;
+}
+
+.pad-tray {
+  padding: 8mm 10mm 7mm;
+}
+
+.pad-inner {
+  padding: 6mm 5mm 5mm;
+}
+
+.tracks-wrap {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.info {
+  flex: 0 0 auto;
+  overflow: hidden;
+  white-space: pre-line;
+  line-height: 1.3;
+  opacity: 0.88;
+}
+
+.footer {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 3mm;
+}
+
+.tracklist {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tracklist.cols-2 {
+  height: 100%;
+  column-count: 2;
+  column-gap: 1.8em;
+}
+
+.tracklist li {
+  break-inside: avoid;
+}
+
+.tracklist li.track {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: baseline;
+  column-gap: 0.55em;
+  padding: 0.09em 0;
+}
+
+.tracklist .num {
+  min-width: 1.35em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.tracklist .title {
+  grid-column: 2;
+}
+
+.tracklist .dur {
+  grid-column: 3;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.8;
+}
+
+.tracklist li.heading {
+  margin: 0.55em 0 0.15em;
+  color: var(--accent);
+  font-size: 0.9em;
+}
+
+.tracklist li.heading:first-child {
+  margin-top: 0;
+}
+
+.tracklist.align-center li.track {
+  display: block;
+  text-align: center;
+}
+
+.tracklist.align-center .num {
+  margin-right: 0.4em;
+}
+
+.tracklist.align-center .dur {
+  margin-left: 0.5em;
+}
+
+.tracklist.align-center li.heading {
+  text-align: center;
+}
+
+.side-head {
+  display: flex;
+  justify-content: space-between;
+  margin: 0.6em 0 0.2em;
+  color: var(--accent);
+  font-size: 0.9em;
+}
+
+.side-head:first-child {
+  margin-top: 0;
+}
+
+.side-time {
+  font-family: var(--body-font);
+  font-weight: var(--body-weight);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  opacity: 0.85;
+}
+
+/* Rotated text (spines, flaps) */
+
+.rot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+}
+
+.rot-cw {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.rot-ccw {
+  transform: translate(-50%, -50%) rotate(-90deg);
+}
+
+.spine-line {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  width: 100%;
+  height: 100%;
+  padding: 0 4mm;
+  overflow: hidden;
+  color: var(--spine-text);
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.spine-line .sp-sep {
+  opacity: 0.6;
+}
+
+.spine-line .sp-catno {
+  margin-left: auto;
+  padding-left: 1em;
+  font-size: 0.72em;
+  opacity: 0.85;
+}
+
+.spine-logo {
+  height: 70% !important;
+}
+
+.compact {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.25em;
+  width: 100%;
+  height: 100%;
+  padding: 1.2mm 4mm;
+  overflow: hidden;
+  line-height: 1.22;
+}
+
+.compact b {
+  color: var(--accent);
+  font-family: var(--title-font);
+  font-weight: var(--title-weight);
+  text-transform: var(--title-transform);
+}
+
+.logo-flap {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Logo and barcode */
+
+.img-wrap {
+  position: relative;
+  display: inline-block;
+  flex: 0 0 auto;
+}
+
+.img-wrap img {
+  display: block;
+  object-fit: contain;
+}
+
+.img-wrap.tinted img {
+  visibility: hidden;
+}
+
+.img-mask {
+  position: absolute;
+  inset: 0;
+  background-color: currentColor;
+  -webkit-mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+}
+
+.logo-wrap {
+  height: 9mm;
+}
+
+.logo-wrap img {
+  height: 100%;
+  width: auto;
+  max-width: 32mm;
+}
+
+.barcode {
+  flex: 0 0 auto;
+  width: 30mm;
+  height: 19mm;
+}
+
+.barcode svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* CD label */
+
+.sheet-label {
+  background: transparent;
+}
+
+.disc-paper {
+  position: absolute;
+  inset: 0;
+  background: #ffffff;
+}
+
+.disc-print {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.label-title {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 1.5mm;
+  overflow: hidden;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.label-title .artist {
+  font-family: var(--title-font);
+  font-weight: var(--title-weight);
+  text-transform: var(--title-transform);
+  letter-spacing: var(--title-spacing);
+}
+
+.label-title .album {
+  margin-top: 0.2em;
+  color: var(--accent);
+  font-size: 0.72em;
+}
+
+.label-title .label-info {
+  margin-top: 0.55em;
+  font-size: 0.42em;
+  opacity: 0.9;
+}
+
+.label-logo {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.label-logo .logo-wrap {
+  height: 8mm;
+}
+
+.label-logo .logo-wrap img {
+  max-width: 26mm;
+}
+
+.label-tracks {
+  position: absolute;
+  overflow: hidden;
+}
+
+.label-tracks .tracklist li.track {
+  padding: 0.05em 0;
+}
+
+.label-flow {
+  position: absolute;
+  overflow: hidden;
+  text-align: center;
+  line-height: 1.35;
+}
+
+.arc-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.arc-text {
+  font-family: var(--body-font);
+  font-weight: var(--body-weight);
+}
+
+.guide-circles,
+.cut-circles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.guide-circles circle {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.8);
+  stroke-width: 0.3;
+  stroke-dasharray: 1.2 0.9;
+  mix-blend-mode: difference;
+}
+
+.cut-circles circle {
+  fill: none;
+  stroke: #555555;
+  stroke-width: 0.15;
+}
+
+/* Fold guides drawn on top of the artwork */
+
+.guide-fold {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  border-left: 0.3mm dashed rgba(255, 255, 255, 0.75);
+  mix-blend-mode: difference;
+  pointer-events: none;
+}

@@ -1,0 +1,42 @@
+.page {
+  position: relative;
+  overflow: hidden;
+  break-after: page;
+}
+
+.page:last-child {
+  break-after: auto;
+}
+
+.page-inner {
+  position: absolute;
+  inset: 0;
+}
+
+.stock-outline {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.placed {
+  position: absolute;
+}
+
+.item {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+}
+
+.item > .sheet {
+  position: absolute;
+}
+
+.marks {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+}
