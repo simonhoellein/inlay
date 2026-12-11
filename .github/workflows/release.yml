@@ -41,7 +41,7 @@ jobs:
       - name: Checksums
         run: cd dist && sha256sum *.AppImage *.pacman *.deb *.rpm > SHA256SUMS.txt && cat SHA256SUMS.txt
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: cover-generator-linux
           path: |
