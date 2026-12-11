@@ -2,17 +2,22 @@
   "name": "cover-generator",
   "productName": "Cover Generator",
   "version": "0.1.0",
-  "description": "Offline desktop tool for printable CD inserts, CD tray cards and cassette J-cards",
+  "description": "Offline desktop tool for printable CD inserts, CD tray cards, CD labels and cassette J-cards",
   "main": "src/main/main.js",
   "desktopName": "org.shoellein.CoverGenerator.desktop",
   "type": "module",
   "license": "MIT",
-  "author": "Simon Hoellein",
+  "author": {
+    "name": "Simon Hoellein",
+    "email": "simonhoellein@users.noreply.github.com"
+  },
   "scripts": {
     "postinstall": "install-electron",
     "start": "electron .",
     "test": "node --test test/",
-    "dist": "electron-builder --linux AppImage"
+    "dist": "electron-builder --linux AppImage pacman deb rpm",
+    "dist:appimage": "electron-builder --linux AppImage",
+    "dist:pacman": "electron-builder --linux pacman"
   },
   "build": {
     "appId": "org.shoellein.CoverGenerator",
@@ -22,12 +27,27 @@
       "package.json"
     ],
     "linux": {
-      "target": "AppImage",
+      "target": [
+        "AppImage",
+        "pacman",
+        "deb",
+        "rpm"
+      ],
       "category": "Graphics",
       "icon": "src/assets/icon.png",
       "executableName": "cover-generator",
-      "syncDesktopName": true
-    }
+      "syncDesktopName": true,
+      "maintainer": "Simon Hoellein <simonhoellein@users.noreply.github.com>",
+      "synopsis": "Printable CD inserts, tray cards, CD labels and cassette J-cards",
+      "desktop": {
+        "entry": {
+          "Name": "Cover Generator",
+          "StartupWMClass": "org.shoellein.CoverGenerator"
+        }
+      }
+    },
+    "artifactName": "cover-generator-${version}-${arch}.${ext}",
+    "publish": null
   },
   "dependencies": {
     "@fontsource/abril-fatface": "^5.3.1",
@@ -83,5 +103,10 @@
   "devDependencies": {
     "electron": "^45.7.0",
     "electron-builder": "^26.18.0"
+  },
+  "homepage": "https://github.com/simonhoellein/cover-generator",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/simonhoellein/cover-generator.git"
   }
 }

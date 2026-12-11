@@ -53,6 +53,8 @@ async function writeIfChanged(file, data) {
 
 export async function ensureDesktopIntegration(iconPath) {
   if (process.platform !== 'linux' || process.env.COVER_GENERATOR_NO_DESKTOP_ENTRY) return;
+  // Installed packages (pacman, deb, rpm) bring their own menu entry and icons.
+  if (app.isPackaged && !process.env.APPIMAGE) return;
   const dataHome = process.env.XDG_DATA_HOME || path.join(os.homedir(), '.local', 'share');
   const desktopFile = path.join(dataHome, 'applications', `${APP_ID}.desktop`);
   try {

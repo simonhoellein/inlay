@@ -57,13 +57,39 @@ npm start
 
 `npm install` also downloads the Electron runtime through the `postinstall` script.
 
-To build a standalone Linux AppImage:
+## Install a release
+
+Download a package from the [releases page](https://github.com/simonhoellein/cover-generator/releases):
+
+| System | File | Install |
+| --- | --- | --- |
+| Arch, CachyOS, Manjaro | `cover-generator-<version>-x64.pacman` | `sudo pacman -U cover-generator-<version>-x64.pacman` |
+| Debian, Ubuntu | `cover-generator-<version>-amd64.deb` | `sudo apt install ./cover-generator-<version>-amd64.deb` |
+| Fedora, openSUSE | `cover-generator-<version>-x86_64.rpm` | `sudo dnf install ./cover-generator-<version>-x86_64.rpm` |
+| Any distribution | `cover-generator-<version>-x86_64.AppImage` | `chmod +x` the file and run it |
+
+The packages install the app to `/opt/Cover Generator`, add the `cover-generator` command and a menu entry. Remove it with `sudo pacman -R cover-generator`, `sudo apt remove cover-generator` or `sudo dnf remove cover-generator`. `SHA256SUMS.txt` on the release page lets you check a download with `sha256sum -c --ignore-missing SHA256SUMS.txt`.
+
+## Build the packages
 
 ```sh
-npm run dist
+npm run dist           # AppImage, pacman, deb and rpm
+npm run dist:pacman    # only the pacman package
+npm run dist:appimage  # only the AppImage
 ```
 
-The AppImage ends up in `dist/`. Make it executable (`chmod +x`) and start it like any other program.
+The files end up in `dist/`. The pacman package needs `bsdtar` (package `libarchive`), the rpm needs `rpmbuild` (package `rpm-tools` on Arch, `rpm` on Debian). electron-builder downloads everything else.
+
+## Publish a release
+
+`.github/workflows/release.yml` builds all packages on GitHub and publishes them. To release a new version:
+
+```sh
+npm version 0.2.0 -m "Release %s"   # sets the version in package.json, commits and tags v0.2.0
+git push --follow-tags
+```
+
+The workflow checks that the tag matches the version in `package.json`, runs the tests, builds the AppImage, pacman, deb and rpm packages and creates a release with them, a checksum file and notes generated from the commits. Follow it in the Actions tab or with `gh run watch`. Running the workflow by hand from the Actions tab builds the packages without a release; they show up as a download on the run's page.
 
 ## Discogs token
 
@@ -121,7 +147,7 @@ npm start -- --export a.cover.json --export b.cover.json --out covers.pdf --temp
 
 ## Taskbar icon on Linux
 
-Wayland taskbars find a window's icon through a `.desktop` file named after the app ID. On every start the app installs or refreshes:
+Wayland taskbars find a window's icon through a `.desktop` file named after the app ID. The pacman, deb and rpm packages install it to `/usr/share/applications`. The AppImage and `npm start` have no installer, so on every start they install or refresh:
 
 - `~/.local/share/applications/org.shoellein.CoverGenerator.desktop`
 - `~/.local/share/icons/hicolor/<size>/apps/org.shoellein.CoverGenerator.png`
