@@ -2,9 +2,15 @@
 
 import { STANDARD_SIZES } from './templates.js';
 
-export const PROJECT_VERSION = 3;
+export const PROJECT_VERSION = 4;
 
 const artSettings = (overrides = {}) => ({ fit: 'cover', zoom: 1, x: 0, y: 0, rotate: 0, opacity: 1, ...overrides });
+
+// Every cover can carry its own image instead of the album cover (image), and items
+// the user dragged or resized in the preview (items: { id: { x, y, scale, rotate } }, mm and degrees).
+const coverExtras = () => ({ image: null, items: {} });
+
+export const ITEM_LIMITS = { offset: 300, scale: [0.2, 4] };
 
 export function createProject() {
   return {
@@ -48,15 +54,19 @@ export function createProject() {
     layout: {
       insert: {
         style: 'booklet', frontTitle: false, backTitle: false, showLogo: true, art: artSettings(),
-        size: { ...STANDARD_SIZES.insert },
+        size: { ...STANDARD_SIZES.insert }, ...coverExtras(),
       },
       tray: {
-        header: true, columns: 'auto', showBarcode: true, showLogo: true, showCatno: true,
-        showArt: false, art: artSettings({ opacity: 0.25 }), size: { ...STANDARD_SIZES.tray },
+        // style: classic, centered, split (credits on the right), art-left, flow (tracks as running text)
+        style: 'classic', header: true, columns: 'auto', showBarcode: true, showLogo: true,
+        // spineStyle: classic, centered, split, stacked, album; spineDir: opposite, down, up
+        spineStyle: 'classic', spineDir: 'opposite', showCatno: true, spineLogo: false,
+        showArt: false, art: artSettings({ opacity: 0.25 }), size: { ...STANDARD_SIZES.tray }, ...coverExtras(),
       },
       jcard: {
+        // front: square-top, square-center, fill
         panels: 4, front: 'square-top', frontTitle: true, flap: 'info', flap2: 'tracks', showLogo: true,
-        art: artSettings(), size: { ...STANDARD_SIZES.jcard },
+        spineStyle: 'classic', art: artSettings(), size: { ...STANDARD_SIZES.jcard }, ...coverExtras(),
       },
       label: {
         preset: 'herma5115',
@@ -69,6 +79,7 @@ export function createProject() {
         tracks: 'circular',
         showLogo: true,
         art: artSettings(),
+        ...coverExtras(),
       },
     },
     export: {
@@ -149,7 +160,44 @@ export function normalizeProject(input) {
     }));
   project.customFonts = project.customFonts.filter((f) => f && f.family && f.data);
   project.format = guessFormat(input);
+  for (const kind of Object.keys(project.layout)) {
+    const source = input?.layout?.[kind];
+    const opts = project.layout[kind];
+    opts.image = typeof opts.image === 'string' && opts.image.startsWith('data:image/') ? opts.image : null;
+    opts.items = cleanItems(source?.items);
+    // Stretched artwork was dropped; those covers fill the frame instead.
+    if (opts.art.fit === 'stretch') opts.art.fit = 'cover';
+  }
+  if (project.layout.jcard.front === 'stretch') project.layout.jcard.front = 'fill';
   return project;
+}
+
+const clampNum = (v, lo, hi, fallback) => {
+  const n = Number(v);
+  return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : fallback;
+};
+
+// Positions from the file are kept only for plain ids and with numbers in range.
+export function cleanItems(items) {
+  const out = {};
+  if (!isPlainObject(items)) return out;
+  const max = ITEM_LIMITS.offset;
+  for (const [id, t] of Object.entries(items)) {
+    if (!/^[A-Za-z][A-Za-z0-9]{0,30}$/.test(id) || !isPlainObject(t)) continue;
+    const item = {
+      x: clampNum(t.x, -max, max, 0),
+      y: clampNum(t.y, -max, max, 0),
+      scale: clampNum(t.scale, ...ITEM_LIMITS.scale, 1),
+      rotate: clampNum(t.rotate, -360, 360, 0),
+    };
+    if (item.x || item.y || item.scale !== 1 || item.rotate) out[id] = item;
+  }
+  return out;
+}
+
+// The image shown on a cover: its own image, or the album cover.
+export function coverImage(project, kind) {
+  return project.layout?.[kind]?.image || project.images?.art || null;
 }
 
 export function projectTitle(project) {

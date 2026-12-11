@@ -1,5 +1,5 @@
 import { createStore } from './lib/store.js';
-import { renderSheet, fitText, ensureFonts, blurredArtwork, overflowMessages } from './lib/render.js';
+import { renderSheet, fitText, ensureFonts, ensureImageSizes, blurredArtwork, overflowMessages } from './lib/render.js';
 import { buildPrintDocument, finishDocument } from './lib/printDoc.js';
 import { prepareArtwork, paletteFromImage, readFileAsDataUrl } from './lib/images.js';
 import { bindControls } from './ui/bind.js';
@@ -8,7 +8,9 @@ import { initTracksPanel } from './ui/tracksPanel.js';
 import { initStylePanel } from './ui/stylePanel.js';
 import { initImagesPanel } from './ui/imagesPanel.js';
 import { initExportPanel } from './ui/exportPanel.js';
-import { createProject, normalizeProject, projectTitle } from '../shared/model.js';
+import { initLayoutPanel } from './ui/layoutPanel.js';
+import { initArrange } from './ui/arrange.js';
+import { createProject, normalizeProject, projectTitle, coverImage } from '../shared/model.js';
 import {
   getLayout, labelGeometry, formatOf, kindFormat, FORMATS, LABEL_PRESETS, STANDARD_SIZES, TEMPLATE_KINDS, TEMPLATE_LABELS,
 } from '../shared/templates.js';
@@ -118,6 +120,10 @@ const app = {
       dialog.addEventListener('close', () => resolve(dialog.returnValue === 'ok'), { once: true });
     });
   },
+  // Downscales an image to the configured maximum size.
+  async prepareImage(rawDataUrl) {
+    return (await prepareArtwork(rawDataUrl, Number(settings.maxArtPx) || 2400)).dataUrl;
+  },
   // Downscales the artwork, extracts its palette and optionally applies the first scheme.
   async applyArtwork(rawDataUrl) {
     const art = await prepareArtwork(rawDataUrl, Number(settings.maxArtPx) || 2400);
@@ -146,6 +152,8 @@ const tracksPanel = initTracksPanel(app);
 const stylePanel = initStylePanel(app);
 initImagesPanel(app);
 const exportPanel = initExportPanel(app);
+initLayoutPanel(app);
+const arrange = initArrange(app, { stage, isActive: () => ui.panel !== 'export' });
 
 app.syncBindings = bindControls($('panels'), store, {
   kind: () => ui.template,
@@ -172,10 +180,12 @@ function updateFormatUi(state = store.get()) {
   if (kindFormat(ui.template) !== format) showTemplate(ui.templateByFormat[format]);
 }
 
-function updateTemplateUi(state = store.get()) {
+// data-only-template="insert tray" shows an element for those covers only.
+function updateTemplateUi() {
   for (const node of document.querySelectorAll('[data-cover-name]')) node.textContent = TEMPLATE_LABELS[ui.template];
-  for (const node of document.querySelectorAll('[data-only-template]')) node.hidden = node.dataset.onlyTemplate !== ui.template;
-  $('artControls').hidden = ui.template === 'tray' && !state.layout.tray.showArt;
+  for (const node of document.querySelectorAll('[data-only-template]')) {
+    node.hidden = !node.dataset.onlyTemplate.split(' ').includes(ui.template);
+  }
 }
 
 function showPanel(name) {
@@ -230,7 +240,7 @@ $('formatSwitch').addEventListener('click', (e) => {
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-size-action]');
   if (!b) return;
-  const kinds = b.dataset.sizeKinds.split(',');
+  const kinds = [ui.template];
   if (b.dataset.sizeAction === 'reset') {
     store.update((d) => {
       for (const kind of kinds) d.layout[kind].size = { ...STANDARD_SIZES[kind] };
@@ -289,10 +299,11 @@ function coverInfo(state) {
 async function renderCover(token) {
   const state = store.get();
   await ensureFonts(state);
-  const blurred = state.background.mode === 'art' ? await blurredArtwork(state.images.art) : null;
+  await ensureImageSizes([coverImage(state, ui.template)]);
+  if (state.background.mode === 'art') await blurredArtwork(coverImage(state, ui.template));
   if (token !== renderToken) return;
 
-  const sheet = renderSheet(ui.template, state, { guides: ui.guides, blurredArt: blurred });
+  const sheet = renderSheet(ui.template, state, { guides: ui.guides });
   const frame = document.createElement('div');
   frame.className = 'preview-frame';
   frame.append(sheet);
@@ -302,6 +313,7 @@ async function renderCover(token) {
     .map((m) => `${m} Shorten the text or lower the minimum sizes.`));
   report(fitText(sheet));
   scaleFrames();
+  arrange.refresh();
 
   $('sheetInfo').textContent = coverInfo(state);
   const { artist, album } = state.meta;
@@ -340,6 +352,7 @@ async function renderSheets(token) {
   const count = doc.nodes.length;
   $('sheetInfo').textContent = count ? `Print preview · ${count} page${count === 1 ? '' : 's'}` : 'Print preview · nothing selected';
   scaleFrames();
+  arrange.refresh();
   const warnings = await finishDocument(doc);
   if (token === renderToken) showWarnings(warnings);
 }

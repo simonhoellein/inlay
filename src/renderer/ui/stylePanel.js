@@ -1,5 +1,5 @@
 import { buildSchemes } from '../../shared/colors.js';
-import { BUNDLED_FONTS } from '../../shared/fonts.js';
+import { initFontPickers } from './fontPicker.js';
 import { readFileAsDataUrl } from '../lib/images.js';
 
 const MAIN_COLORS = [
@@ -34,7 +34,7 @@ export function initStylePanel(app) {
   const paletteView = document.getElementById('paletteView');
   const schemeList = document.getElementById('schemeList');
   const paletteHint = document.getElementById('paletteHint');
-  const fontSelects = [...document.querySelectorAll('.font-select')];
+  const fontPickers = initFontPickers(app);
   const fontFile = document.getElementById('fontFile');
   let systemFonts = [];
 
@@ -111,33 +111,8 @@ export function initStylePanel(app) {
     rows.get('bg2').row.hidden = state.background.mode !== 'gradient';
   }
 
-  let fontKey = null;
   function renderFontOptions(state) {
-    const custom = state.customFonts.map((f) => f.family);
-    const key = JSON.stringify([custom, systemFonts.length]);
-    if (key === fontKey) return;
-    fontKey = key;
-    for (const select of fontSelects) {
-      const groups = [];
-      const bundled = el('optgroup');
-      bundled.label = 'Included fonts';
-      bundled.append(...BUNDLED_FONTS.map((f) => new Option(f.family, f.family)));
-      groups.push(bundled);
-      if (custom.length) {
-        const g = el('optgroup');
-        g.label = 'Loaded font files';
-        g.append(...custom.map((f) => new Option(f, f)));
-        groups.push(g);
-      }
-      if (systemFonts.length) {
-        const g = el('optgroup');
-        g.label = 'System fonts';
-        g.append(...systemFonts.map((f) => new Option(f, f)));
-        groups.push(g);
-      }
-      select.replaceChildren(...groups);
-    }
-    app.syncBindings?.(store.get());
+    fontPickers.update(state, { custom: state.customFonts.map((f) => f.family), system: systemFonts });
   }
 
   document.getElementById('btnLoadFont').addEventListener('click', () => fontFile.click());

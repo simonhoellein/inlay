@@ -171,7 +171,7 @@
           </label>
 
           <h3>Fonts</h3>
-          <label>Title font <select class="font-select" data-bind="fonts.title.family"></select></label>
+          <div class="field"><span class="field-label">Title font</span><div class="font-picker" data-font-path="fonts.title.family"></div></div>
           <div class="grid2">
             <label>Weight
               <select data-bind="fonts.title.weight" data-type="number">
@@ -186,13 +186,14 @@
             <input type="range" min="-0.05" max="0.4" step="0.01" data-bind="fonts.title.spacing">
             <output data-for="fonts.title.spacing" data-digits="2" data-unit=" em"></output>
           </label>
-          <label>Text font <select class="font-select" data-bind="fonts.body.family"></select></label>
+          <div class="field"><span class="field-label">Text font</span><div class="font-picker" data-font-path="fonts.body.family"></div></div>
           <label>Weight
             <select data-bind="fonts.body.weight" data-type="number">
               <option value="400">Regular</option>
               <option value="700">Bold</option>
             </select>
           </label>
+          <p class="hint">Hover over a font and scroll to try the fonts one by one.</p>
           <div class="btn-row">
             <button type="button" id="btnLoadFont">Load font file…</button>
             <button type="button" id="btnSystemFonts">Add system fonts</button>
@@ -220,7 +221,8 @@
 
         <!-- Images -->
         <section class="side-panel" data-panel="images">
-          <h3>Cover art</h3>
+          <p class="panel-intro">Images for the whole album. To give a single cover its own image, use the Layout tab.</p>
+          <h3>Album cover</h3>
           <div class="image-card">
             <div class="thumb" id="artThumb"></div>
             <div class="btn-col">
@@ -230,42 +232,6 @@
             </div>
           </div>
           <p class="hint" id="artInfo"></p>
-          <h3>Artwork on the <span class="cover-name" data-cover-name></span></h3>
-          <label class="check" data-only-template="tray"><input type="checkbox" data-bind="layout.tray.showArt"> Show the cover art behind the tracklist</label>
-          <div id="artControls">
-            <label>Fit
-              <select data-bind="layout.$kind.art.fit">
-                <option value="cover">Fill the area (crop)</option>
-                <option value="contain">Show the whole image</option>
-              </select>
-            </label>
-            <label class="range">Zoom
-              <input type="range" min="0.3" max="3" step="0.01" data-bind="layout.$kind.art.zoom">
-              <output data-for="layout.$kind.art.zoom" data-digits="2" data-unit="×"></output>
-            </label>
-            <label class="range">Move horizontally
-              <input type="range" min="-60" max="60" step="0.5" data-bind="layout.$kind.art.x">
-              <output data-for="layout.$kind.art.x" data-unit=" %"></output>
-            </label>
-            <label class="range">Move vertically
-              <input type="range" min="-60" max="60" step="0.5" data-bind="layout.$kind.art.y">
-              <output data-for="layout.$kind.art.y" data-unit=" %"></output>
-            </label>
-            <label class="range">Rotate
-              <input type="range" min="-180" max="180" step="1" data-bind="layout.$kind.art.rotate">
-              <output data-for="layout.$kind.art.rotate" data-digits="0" data-unit="°"></output>
-            </label>
-            <label class="range">Opacity (lower it to let the background color show through)
-              <input type="range" min="0" max="1" step="0.01" data-bind="layout.$kind.art.opacity">
-              <output data-for="layout.$kind.art.opacity" data-digits="2"></output>
-            </label>
-            <div class="btn-row">
-              <button type="button" id="btnResetArt">Reset artwork</button>
-              <button type="button" id="btnArtToAll" title="Use these artwork settings on every cover type">Apply to all covers</button>
-            </div>
-          </div>
-          <p class="hint" data-only-template="label">Tip: "Show the whole image" with a zoom above 1 and a vertical offset puts the cover art in the lower half of the disc, under the title.</p>
-
           <h3>Label logo</h3>
           <div class="image-card">
             <div class="thumb logo-thumb" id="logoThumb"></div>
@@ -279,124 +245,220 @@
           <p class="hint">Coloring needs a logo with a transparent background (PNG or SVG).</p>
         </section>
 
-        <!-- Layout -->
+        <!-- Layout: settings of the cover shown in the preview -->
         <section class="side-panel" data-panel="layout">
-          <div data-for-format="cd">
-          <h3 data-layout-head="insert">CD Insert</h3>
-          <label>Format
-            <select data-bind="layout.insert.style">
-              <option value="booklet">2 panels: back + front</option>
-              <option value="single">Front only</option>
-            </select>
-          </label>
-          <label class="check"><input type="checkbox" data-bind="layout.insert.frontTitle"> Artist and album on the front artwork</label>
-          <label class="check"><input type="checkbox" data-bind="layout.insert.backTitle"> Artist and album above the tracklist</label>
-          <label class="check"><input type="checkbox" data-bind="layout.insert.showLogo"> Label logo</label>
-          <div class="size-grid">
-            <label>Width per panel (mm) <input type="number" step="0.1" min="100" max="135" data-bind="layout.insert.size.width"></label>
-            <label>Height (mm) <input type="number" step="0.1" min="100" max="135" data-bind="layout.insert.size.height"></label>
-          </div>
-          <p class="hint">Measure the inside of the front lid: the width between the tabs that hold the booklet, and the height. Enter about 0.5 mm less so the insert slides in.</p>
+          <p class="panel-intro">Layout of the <strong data-cover-name></strong>. Click any text, image or barcode in the preview to move, resize or turn it.</p>
 
-          <h3 data-layout-head="tray">Tray Card</h3>
-          <label class="check"><input type="checkbox" data-bind="layout.tray.header"> Artist and album above the tracklist</label>
-          <label>Tracklist columns
-            <select data-bind="layout.tray.columns">
-              <option value="auto">Automatic</option>
-              <option value="1">One</option>
-              <option value="2">Two</option>
-            </select>
-          </label>
-          <label class="check"><input type="checkbox" data-bind="layout.tray.showBarcode"> Barcode (needs a valid EAN/UPC)</label>
-          <label class="check"><input type="checkbox" data-bind="layout.tray.showLogo"> Label logo</label>
-          <label class="check"><input type="checkbox" data-bind="layout.tray.showCatno"> Catalog number on the spines</label>
-          <label class="check"><input type="checkbox" data-bind="layout.tray.showArt"> Cover art behind the tracklist (set its opacity in Images)</label>
-          <div class="size-grid three">
-            <label>Back (mm) <input type="number" step="0.1" min="120" max="150" data-bind="layout.tray.size.back"></label>
-            <label>Each spine (mm) <input type="number" step="0.1" min="3" max="12" data-bind="layout.tray.size.spine"></label>
-            <label>Height (mm) <input type="number" step="0.1" min="100" max="130" data-bind="layout.tray.size.height"></label>
+          <div data-only-template="insert">
+            <details class="section" data-section="insert-layout" open>
+              <summary>Arrangement</summary>
+              <label>Format
+                <select data-bind="layout.insert.style">
+                  <option value="booklet">2 panels: back + front</option>
+                  <option value="single">Front only</option>
+                </select>
+              </label>
+              <label class="check"><input type="checkbox" data-bind="layout.insert.frontTitle"> Artist and album on the front</label>
+              <label class="check"><input type="checkbox" data-bind="layout.insert.backTitle"> Artist and album above the tracklist</label>
+              <label class="check"><input type="checkbox" data-bind="layout.insert.showLogo"> Label logo</label>
+            </details>
           </div>
-          <p class="hint">Take the CD tray out of the case. Back: the flat bottom between the two side walls. Spine: the depth of a side wall. Height: the inside height of the case bottom.</p>
 
-          <h3 data-layout-head="label">CD Label</h3>
-          <label>Label stock
-            <select data-bind="layout.label.preset">
-              <option value="herma5115">HERMA 5115 (Ø 116 mm, hole 18.5 mm)</option>
-              <option value="disc118">Printable disc (Ø 118 mm, hub 22 mm)</option>
-              <option value="disc120">Full disc (Ø 120 mm, hole 15 mm)</option>
-              <option value="custom">Custom size</option>
-            </select>
-          </label>
-          <div class="grid2" data-show-if="layout.label.preset=custom">
-            <label>Diameter (mm) <input type="number" step="0.5" min="40" max="200" data-bind="layout.label.outer"></label>
-            <label>Hole (mm) <input type="number" step="0.5" min="0" max="60" data-bind="layout.label.hole"></label>
+          <div data-only-template="tray">
+            <details class="section" data-section="tray-layout" open>
+              <summary>Back</summary>
+              <label>Layout
+                <select data-bind="layout.tray.style">
+                  <option value="classic">Classic: tracklist, credits below</option>
+                  <option value="centered">Centered</option>
+                  <option value="split">Tracklist left, credits right</option>
+                  <option value="art-left">Cover art left, tracklist right</option>
+                  <option value="flow">Tracks as running text</option>
+                </select>
+              </label>
+              <label data-show-if="layout.tray.style=classic|centered|split|art-left">Tracklist columns
+                <select data-bind="layout.tray.columns">
+                  <option value="auto">Automatic</option>
+                  <option value="1">One</option>
+                  <option value="2">Two</option>
+                </select>
+              </label>
+              <label class="check"><input type="checkbox" data-bind="layout.tray.header"> Artist and album above the tracklist</label>
+              <label class="check"><input type="checkbox" data-bind="layout.tray.showBarcode"> Barcode <span class="muted">(needs a valid EAN/UPC)</span></label>
+              <label class="check"><input type="checkbox" data-bind="layout.tray.showLogo"> Label logo</label>
+              <label class="check"><input type="checkbox" data-bind="layout.tray.showArt"> Artwork behind everything</label>
+            </details>
+            <details class="section" data-section="tray-spines" open>
+              <summary>Spines</summary>
+              <label>Style
+                <select data-bind="layout.tray.spineStyle" class="spine-style-select"></select>
+              </label>
+              <label>Reading direction
+                <select data-bind="layout.tray.spineDir">
+                  <option value="opposite">Opposite on each side</option>
+                  <option value="down">Both top to bottom</option>
+                  <option value="up">Both bottom to top</option>
+                </select>
+              </label>
+              <label class="check"><input type="checkbox" data-bind="layout.tray.showCatno"> Catalog number</label>
+              <label class="check"><input type="checkbox" data-bind="layout.tray.spineLogo"> Label logo</label>
+            </details>
           </div>
-          <label>Printable area
-            <select data-bind="layout.label.area">
-              <option value="hub">Hub: print right up to the hole</option>
-              <option value="standard">Standard: leave the Ø 41 mm clamping ring blank</option>
-              <option value="custom">Custom inner diameter</option>
-            </select>
-          </label>
-          <label data-show-if="layout.label.area=custom">Printing starts at Ø (mm)
-            <input type="number" step="0.5" min="0" max="80" data-bind="layout.label.inner">
-          </label>
-          <label>Tracklist
-            <select data-bind="layout.label.tracks">
-              <option value="circular">Circular, along the rim</option>
-              <option value="right">Right of the hole</option>
-              <option value="bottom">Below the hole</option>
-              <option value="none">Hidden</option>
-            </select>
-          </label>
-          <label class="check"><input type="checkbox" data-bind="layout.label.title"> Artist and album at the top</label>
-          <label class="check"><input type="checkbox" data-bind="layout.label.infoLine"> Year, label and catalog no. under the title</label>
-          <label class="check"><input type="checkbox" data-bind="layout.label.showLogo"> Label logo left of the hole</label>
-          <p class="notice small">Everything about 4 % too small? Then the printer scaled the page, not the template. Print the ruler page (Print tab, Printer alignment) before changing sizes.</p>
-          <div class="btn-row">
-            <button type="button" data-size-action="save" data-size-kinds="insert,tray">Use these sizes for new projects</button>
-            <button type="button" data-size-action="reset" data-size-kinds="insert,tray">Standard sizes</button>
-          </div>
-          </div>
-          <div data-for-format="tape">
-          <h3 data-layout-head="jcard">Cassette J-Card</h3>
-          <label>Panels
-            <select data-bind="layout.jcard.panels" data-type="number">
-              <option value="3">3: flap, spine, front</option>
-              <option value="4">4: + inside tracklist panel</option>
-              <option value="5">5: + extra back flap</option>
-            </select>
-          </label>
-          <label>Front artwork
-            <select data-bind="layout.jcard.front">
-              <option value="square-top">Square at the top, title below</option>
-              <option value="square-center">Square, centered</option>
-              <option value="fill">Fill the whole front (crop)</option>
-            </select>
-          </label>
-          <label class="check"><input type="checkbox" data-bind="layout.jcard.frontTitle"> Artist and album on the front</label>
-          <label>Back flap
-            <select data-bind="layout.jcard.flap" class="flap-select"></select>
-          </label>
-          <label data-show-if="layout.jcard.panels=5">Extra flap
-            <select data-bind="layout.jcard.flap2" class="flap-select"></select>
-          </label>
-          <label class="check"><input type="checkbox" data-bind="layout.jcard.showLogo"> Label logo on the spine</label>
-          <div class="size-grid three">
-            <label>Front (mm) <input type="number" step="0.1" min="50" max="80" data-bind="layout.jcard.size.front"></label>
-            <label>Spine (mm) <input type="number" step="0.1" min="8" max="20" data-bind="layout.jcard.size.spine"></label>
-            <label>Back flap (mm) <input type="number" step="0.1" min="8" max="30" data-bind="layout.jcard.size.flap"></label>
-            <label>Inside panel (mm) <input type="number" step="0.1" min="40" max="80" data-bind="layout.jcard.size.inner"></label>
-            <label>Height (mm) <input type="number" step="0.1" min="90" max="115" data-bind="layout.jcard.size.height"></label>
-          </div>
-          <p class="hint">Front: the width of the case front. Spine: the depth of the case. Height: the inside height of the case.</p>
 
-          <p class="notice small">Everything about 4 % too small? Then the printer scaled the page, not the template. Print the ruler page (Print tab, Printer alignment) before changing sizes.</p>
-          <div class="btn-row">
-            <button type="button" data-size-action="save" data-size-kinds="jcard">Use these sizes for new projects</button>
-            <button type="button" data-size-action="reset" data-size-kinds="jcard">Standard sizes</button>
+          <div data-only-template="jcard">
+            <details class="section" data-section="jcard-layout" open>
+              <summary>Arrangement</summary>
+              <label>Panels
+                <select data-bind="layout.jcard.panels" data-type="number">
+                  <option value="3">3: flap, spine, front</option>
+                  <option value="4">4: + inside tracklist panel</option>
+                  <option value="5">5: + extra back flap</option>
+                </select>
+              </label>
+              <label>Front artwork
+                <select data-bind="layout.jcard.front">
+                  <option value="square-top">Square at the top, title below</option>
+                  <option value="square-center">Square, centered</option>
+                  <option value="fill">Fill the whole front</option>
+                </select>
+              </label>
+              <p class="hint" data-show-if="layout.jcard.front=fill">The image keeps its proportions. Drag it in the preview to choose which part shows on the front.</p>
+              <label class="check"><input type="checkbox" data-bind="layout.jcard.frontTitle"> Artist and album on the front</label>
+              <label>Back flap
+                <select data-bind="layout.jcard.flap" class="flap-select"></select>
+              </label>
+              <label data-show-if="layout.jcard.panels=5">Extra flap
+                <select data-bind="layout.jcard.flap2" class="flap-select"></select>
+              </label>
+            </details>
+            <details class="section" data-section="jcard-spine" open>
+              <summary>Spine</summary>
+              <label>Style
+                <select data-bind="layout.jcard.spineStyle" class="spine-style-select"></select>
+              </label>
+              <label class="check"><input type="checkbox" data-bind="layout.jcard.showLogo"> Label logo</label>
+            </details>
           </div>
+
+          <div data-only-template="label">
+            <details class="section" data-section="label-content" open>
+              <summary>Content</summary>
+              <label>Tracklist
+                <select data-bind="layout.label.tracks">
+                  <option value="circular">Around the rim</option>
+                  <option value="right">Right of the hole</option>
+                  <option value="bottom">Below the hole</option>
+                  <option value="none">None</option>
+                </select>
+              </label>
+              <label class="check"><input type="checkbox" data-bind="layout.label.title"> Artist and album at the top</label>
+              <label class="check"><input type="checkbox" data-bind="layout.label.infoLine"> Year, label and catalog no. under the title</label>
+              <label class="check"><input type="checkbox" data-bind="layout.label.showLogo"> Label logo left of the hole</label>
+            </details>
+            <details class="section" data-section="label-disc">
+              <summary>Label stock</summary>
+              <label>Labels
+                <select data-bind="layout.label.preset">
+                  <option value="herma5115">HERMA 5115 (Ø 116 mm, hole 18.5 mm)</option>
+                  <option value="disc118">Printable disc (Ø 118 mm, hub 22 mm)</option>
+                  <option value="disc120">Full disc (Ø 120 mm, hole 15 mm)</option>
+                  <option value="custom">Custom size</option>
+                </select>
+              </label>
+              <div class="grid2" data-show-if="layout.label.preset=custom">
+                <label>Diameter (mm) <input type="number" step="0.5" min="40" max="200" data-bind="layout.label.outer"></label>
+                <label>Hole (mm) <input type="number" step="0.5" min="0" max="60" data-bind="layout.label.hole"></label>
+              </div>
+              <label>Printable area
+                <select data-bind="layout.label.area">
+                  <option value="hub">Hub: print right up to the hole</option>
+                  <option value="standard">Standard: leave the Ø 41 mm clamping ring blank</option>
+                  <option value="custom">Custom inner diameter</option>
+                </select>
+              </label>
+              <label data-show-if="layout.label.area=custom">Printing starts at Ø (mm)
+                <input type="number" step="0.5" min="0" max="80" data-bind="layout.label.inner">
+              </label>
+            </details>
           </div>
+
+          <details class="section" data-section="cover-image" open>
+            <summary>Image</summary>
+            <div class="image-card">
+              <div class="thumb" id="coverImageThumb"></div>
+              <div class="btn-col">
+                <strong id="coverImageSource"></strong>
+                <button type="button" id="btnCoverImage">Use another image…</button>
+                <button type="button" id="btnCoverImageReset">Use the album cover</button>
+              </div>
+            </div>
+            <p class="hint" id="trayArtHint" hidden>The tray card shows no artwork. Turn on "Artwork behind everything" or pick the "Cover art left" layout.</p>
+            <div id="artControls">
+              <label>Fit
+                <select data-bind="layout.$kind.art.fit">
+                  <option value="cover">Fill the area</option>
+                  <option value="contain">Show the whole image</option>
+                </select>
+              </label>
+              <label class="range">Zoom
+                <input type="range" min="0.3" max="4" step="0.01" data-bind="layout.$kind.art.zoom">
+                <output data-for="layout.$kind.art.zoom" data-digits="2" data-unit="×"></output>
+              </label>
+              <label class="range">Rotate
+                <input type="range" min="-180" max="180" step="1" data-bind="layout.$kind.art.rotate">
+                <output data-for="layout.$kind.art.rotate" data-digits="0" data-unit="°"></output>
+              </label>
+              <label class="range">Opacity
+                <input type="range" min="0" max="1" step="0.01" data-bind="layout.$kind.art.opacity">
+                <output data-for="layout.$kind.art.opacity" data-digits="2"></output>
+              </label>
+              <p class="hint">Drag the image in the preview to choose which part shows. Parts outside the frame are hidden, not cut off. Lower the opacity to let the background color show through.</p>
+              <div class="btn-row">
+                <button type="button" id="btnResetArt">Reset position</button>
+                <button type="button" id="btnArtToAll" title="Use the same fit, zoom, position and opacity on every cover">Same on all covers</button>
+              </div>
+            </div>
+          </details>
+
+          <details class="section" data-section="positions" open>
+            <summary>Moved items</summary>
+            <p class="hint" id="movedSummary"></p>
+            <button type="button" id="btnResetPositions">Put everything back</button>
+          </details>
+
+          <details class="section" data-section="case-size" data-only-template="insert tray jcard">
+            <summary>Case size</summary>
+            <div data-only-template="insert">
+              <div class="size-grid">
+                <label>Width per panel (mm) <input type="number" step="0.1" min="100" max="135" data-bind="layout.insert.size.width"></label>
+                <label>Height (mm) <input type="number" step="0.1" min="100" max="135" data-bind="layout.insert.size.height"></label>
+              </div>
+              <p class="hint">Measure the inside of the front lid between the tabs that hold the booklet. Enter about 0.5 mm less so the insert slides in.</p>
+            </div>
+            <div data-only-template="tray">
+              <div class="size-grid three">
+                <label>Back (mm) <input type="number" step="0.1" min="120" max="150" data-bind="layout.tray.size.back"></label>
+                <label>Each spine (mm) <input type="number" step="0.1" min="3" max="12" data-bind="layout.tray.size.spine"></label>
+                <label>Height (mm) <input type="number" step="0.1" min="100" max="130" data-bind="layout.tray.size.height"></label>
+              </div>
+              <p class="hint">Take the tray out of the case. Back: the flat bottom between the side walls. Spine: the depth of a side wall. Height: the inside height of the case bottom.</p>
+            </div>
+            <div data-only-template="jcard">
+              <div class="size-grid three">
+                <label>Front (mm) <input type="number" step="0.1" min="50" max="80" data-bind="layout.jcard.size.front"></label>
+                <label>Spine (mm) <input type="number" step="0.1" min="8" max="20" data-bind="layout.jcard.size.spine"></label>
+                <label>Back flap (mm) <input type="number" step="0.1" min="8" max="30" data-bind="layout.jcard.size.flap"></label>
+                <label>Inside panel (mm) <input type="number" step="0.1" min="40" max="80" data-bind="layout.jcard.size.inner"></label>
+                <label>Height (mm) <input type="number" step="0.1" min="90" max="115" data-bind="layout.jcard.size.height"></label>
+              </div>
+              <p class="hint">Front: the width of the case front. Spine: the depth of the case. Height: the inside height of the case.</p>
+            </div>
+            <p class="notice small">Everything about 4 % too small? Then the printer scaled the page. Print the ruler page (Print tab) before changing sizes.</p>
+            <div class="btn-row">
+              <button type="button" data-size-action="save">Use for new projects</button>
+              <button type="button" data-size-action="reset">Standard size</button>
+            </div>
+          </details>
         </section>
 
         <!-- Print -->
@@ -482,7 +544,23 @@
     <section class="workspace">
       <div class="preview-bar">
         <span id="sheetInfo" class="sheet-info"></span>
+        <div class="item-bar" id="itemBar" hidden>
+          <strong id="itemName"></strong>
+          <span class="item-group" title="Size (+ and − keys)">
+            <button type="button" class="icon" data-item-act="smaller" aria-label="Smaller">−</button>
+            <output id="itemScale"></output>
+            <button type="button" class="icon" data-item-act="bigger" aria-label="Bigger">+</button>
+          </span>
+          <span class="item-group" title="Turn (hold Shift for 1° steps)">
+            <button type="button" class="icon" data-item-act="ccw" aria-label="Turn left">⟲</button>
+            <output id="itemRotate"></output>
+            <button type="button" class="icon" data-item-act="cw" aria-label="Turn right">⟳</button>
+          </span>
+          <button type="button" data-item-act="reset">Reset</button>
+          <button type="button" class="icon" data-item-act="done" title="Done (Esc)" aria-label="Done">✓</button>
+        </div>
         <span class="spacer"></span>
+        <span class="muted arrange-hint" id="arrangeHint">Click an item to move it</span>
         <label class="check" id="guidesToggle"><input type="checkbox" id="toggleGuides" checked> Guides</label>
         <select id="zoomSelect" title="Zoom">
           <option value="fit">Fit</option>
@@ -506,6 +584,7 @@
   <div class="toasts" id="toasts"></div>
   <input type="file" id="artFile" accept="image/*" hidden>
   <input type="file" id="logoFile" accept="image/*" hidden>
+  <input type="file" id="coverImageFile" accept="image/*" hidden>
   <input type="file" id="fontFile" accept=".ttf,.otf,.woff,.woff2" hidden>
 
   <dialog id="settingsDialog">

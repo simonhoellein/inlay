@@ -1,10 +1,10 @@
 // Lays out print jobs: one or more projects, several cover types and copies, packed on
 // paper or placed into label-sheet slots. Used by the PDF/print page and the sheet preview.
 
-import { renderSheet, fitText, ensureFonts, blurredArtwork, overflowMessages } from './render.js';
+import { renderSheet, fitText, ensureFonts, ensureImageSizes, blurredArtwork, overflowMessages } from './render.js';
 import { getLayout, labelGeometry, TEMPLATE_KINDS, TEMPLATE_LABELS } from '../../shared/templates.js';
 import { LABEL_SHEETS, PAPER, buildPrintPlan } from '../../shared/layout.js';
-import { projectTitle } from '../../shared/model.js';
+import { projectTitle, coverImage } from '../../shared/model.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const MARK_SPACE = 7;
@@ -202,10 +202,13 @@ export async function buildPrintDocument(entries, options, { preview = false } =
   const warnings = [];
 
   const projects = [...new Set(items.map((i) => i.project))];
+  for (const project of projects) await ensureFonts(project);
+  // Kept per job: a large job can hold more images than the shared blur cache.
   const blurred = new Map();
-  for (const project of projects) {
-    await ensureFonts(project);
-    if (project.background.mode === 'art') blurred.set(project, await blurredArtwork(project.images.art));
+  await ensureImageSizes(items.map((item) => coverImage(item.project, item.kind)));
+  for (const item of items) {
+    const src = coverImage(item.project, item.kind);
+    if (item.project.background.mode === 'art' && !blurred.has(src)) blurred.set(src, await blurredArtwork(src));
   }
 
   const sheets = [];
@@ -253,7 +256,7 @@ export async function buildPrintDocument(entries, options, { preview = false } =
           bleed: item.bleed,
           guides: !isLabel && options.foldGuides,
           cutLines: isLabel && !labelSheet && options.cutLines,
-          blurredArt: blurred.get(item.project) || null,
+          blurredArt: blurred.get(coverImage(item.project, item.kind)) || null,
         });
         sheet.style.left = mm(item.offset);
         sheet.style.top = mm(item.offset);

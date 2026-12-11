@@ -1,6 +1,4 @@
 import { loadImage, paletteFromImage, readFileAsDataUrl } from '../lib/images.js';
-import { createProject } from '../../shared/model.js';
-import { formatKinds } from '../../shared/templates.js';
 
 const INSERT_INCHES = 120 / 25.4;
 
@@ -51,21 +49,6 @@ export function initImagesPanel(app) {
     d.images.art = null;
     d.palette = [];
   }));
-
-  document.getElementById('btnResetArt').addEventListener('click', () => store.update((d) => {
-    const kind = app.template;
-    d.layout[kind].art = { ...createProject().layout[kind].art };
-  }));
-
-  document.getElementById('btnArtToAll').addEventListener('click', () => {
-    const kind = app.template;
-    store.update((d) => {
-      for (const other of formatKinds(d)) {
-        if (other !== kind) d.layout[other].art = { ...d.layout[kind].art };
-      }
-    });
-    app.toast(`These artwork settings now apply to every ${app.format === 'tape' ? 'tape' : 'CD'} cover`);
-  });
 
   document.getElementById('btnExtractColors').addEventListener('click', async () => {
     const { art } = store.get().images;

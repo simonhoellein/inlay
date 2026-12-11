@@ -4,7 +4,9 @@ import { barcodeSvg, ean13Modules, normalizeBarcode } from '../src/shared/barcod
 import { getLayout } from '../src/shared/templates.js';
 import { PAPER, packItems } from '../src/shared/layout.js';
 import { parseSourceUrl } from '../src/shared/urls.js';
-import { createProject, normalizeProject } from '../src/shared/model.js';
+import { createProject, normalizeProject, coverImage } from '../src/shared/model.js';
+import { BUNDLED_FONTS, FONT_CATEGORIES } from '../src/shared/fonts.js';
+import { readFileSync } from 'node:fs';
 
 test('barcodes: valid EAN-13, UPC-A padding, bad checksum', () => {
   assert.equal(normalizeBarcode('4 019589 004176'), '4019589004176');
@@ -85,4 +87,32 @@ test('normalizeProject fills gaps in older files', () => {
     { title: 'a', duration: '61', side: 'A' },
     { title: 'b', duration: '', side: 'A', heading: true },
   ]);
+});
+
+test('moved items and own cover images survive a round trip, bad values do not', () => {
+  const p = normalizeProject({
+    version: 3,
+    layout: {
+      tray: { items: { tracks: { x: '4.5', y: -2, scale: 99 }, 'x y': { x: 1 }, logo: { x: 0, y: 0 }, title: 'nope' } },
+      label: { image: 'data:image/png;base64,AAAA' },
+      insert: { image: 'https://example.com/a.png' },
+    },
+  });
+  assert.deepEqual(p.layout.tray.items, { tracks: { x: 4.5, y: -2, scale: 4, rotate: 0 } });
+  assert.equal(p.layout.tray.style, 'classic');
+  assert.equal(p.layout.insert.image, null);
+  // Stretched artwork was removed; such files fill the frame instead.
+  const old = normalizeProject({ layout: { jcard: { front: 'stretch', art: { fit: 'stretch' } } } });
+  assert.deepEqual([old.layout.jcard.front, old.layout.jcard.art.fit], ['fill', 'cover']);
+  p.images.art = 'data:image/jpeg;base64,BBBB';
+  assert.equal(coverImage(p, 'label'), 'data:image/png;base64,AAAA');
+  assert.equal(coverImage(p, 'insert'), 'data:image/jpeg;base64,BBBB');
+});
+
+test('every bundled font and weight is loaded by fonts.css', () => {
+  const css = readFileSync(new URL('../src/renderer/fonts.css', import.meta.url), 'utf8');
+  for (const f of BUNDLED_FONTS) {
+    for (const w of f.weights) assert.ok(css.includes(`@fontsource/${f.pkg}/${w}.css`), `${f.family} ${w}`);
+    assert.ok(FONT_CATEGORIES.some(([id]) => id === f.category), `${f.family} has a known category`);
+  }
 });

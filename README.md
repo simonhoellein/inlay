@@ -8,8 +8,11 @@ A desktop app for printable CD inserts, CD tray cards, cassette J-cards and CD l
 - **Import an album** from Discogs, Apple Music (iTunes), Spotify or MusicBrainz. Search with "Artist - Album" or paste a release URL. The import brings in cover art, the tracklist with durations and sides, the label, catalog number and barcode.
 - **Production info from Discogs.** Release and track credits become lines such as "Produced by …", "Mixed by …", "℗ 2019 Label". "Find production info on Discogs" only fills credits, so you can take the tracklist and artwork from Apple Music and the credits from Discogs.
 - **Colour schemes from the artwork.** The app pulls a palette out of the cover and offers up to six schemes. Each one keeps text at a WCAG contrast of at least 4.5:1. Every colour field also has the palette as quick picks.
-- **Fonts.** Twelve open-licensed fonts are bundled. You can also add your installed system fonts or load a TTF/OTF/WOFF file. Titles and body text use separate fonts, and you can set weight, uppercase and letter spacing for titles.
-- **Backgrounds and artwork.** Choose a solid colour, a gradient, or the blurred cover art under a colour overlay. Each cover type keeps its own artwork settings: fit, zoom, position, rotation and opacity. Lower the opacity to let the background colour show through the art. The tray card can show the art as a faint image behind the tracklist.
+- **Fonts.** 48 open-licensed fonts are bundled, grouped into sans serif, serif, display, handwriting and monospace. The font picker shows every font in its own face and has a search field. Hover over it and turn the mouse wheel to step through the fonts one at a time while the preview follows. You can also add your installed system fonts or load a TTF/OTF/WOFF file. Titles and body text use separate fonts, and you can set weight, uppercase and letter spacing for titles.
+- **Backgrounds and artwork.** Choose a solid colour, a gradient, or the blurred cover art under a colour overlay. Every cover uses the album cover unless you give it its own image, so the disc label can show a different picture than the insert. Each cover keeps its own fit (fill the area or show the whole image), zoom, position, rotation and opacity. The artwork always keeps its proportions; the frame hides what lies outside it. Drag the image to choose which part shows; while it is selected, the hidden parts show faintly outside the frame. Lower the opacity to let the background colour show through the art.
+- **Move anything.** Click a text block, the tracklist, the artwork, the barcode, a logo or a spine in the preview, then drag it. The bar above the preview makes it bigger or smaller and turns it. Arrow keys move it by 0.5 mm (5 mm with Shift). The print and the PDF use the same positions.
+- **Tray card layouts.** The back can be classic, centered, split (tracklist left, credits right), have the cover art on the left, or show the tracks as running text. The spines come in five styles (classic, centered, artist and album at opposite ends, two lines, album only), with or without catalog number and label logo, and can read in opposite directions or both the same way.
+- **J-card front.** Square art at the top or centered, or the art filling the whole front. A square cover is then wider than the front, so you can drag it to show its left, centre or right part.
 - **CD labels.** Round labels sized for HERMA 5115 (Ø 116 mm, 18.5 mm hole) or other stock. The printable area is either "hub" (print right up to the hole) or "standard" (the Ø 41 mm clamping ring stays blank). The tracklist runs around the rim, sits right of the hole or flows below it.
 - **Sizes for your case.** Every cover starts at the standard size. If your cases differ, enter your own measurements in the Layout tab and save them as the default for new projects.
 - **Automatic text fitting.** Tracklists, credits and spines shrink until they fit. The credits shrink along with the tracklist, so a long tracklist does not get squeezed while the credits keep their size.
@@ -33,13 +36,13 @@ These are the standard sizes. Inserts and tray cards follow the usual jewel case
 | Cassette J-card, 5 panels | 168.2 × 101.6 mm | + extra back flap 15 |
 | CD label (HERMA 5115) | Ø 116 mm, hole Ø 18.5 mm | one disc; labels sit at x = 105 mm, y = 74.5 mm and 222.5 mm on the A4 sheet |
 
-Cases vary by a millimetre or two. To fit yours, open the Layout tab and enter your measurements under the cover:
+Cases vary by a millimetre or two. To fit yours, open the cover in the Layout tab, expand **Case size** and enter your measurements:
 
 - **CD insert.** Width per panel and height. Measure the inside of the front lid between the tabs that hold the booklet, then take off about 0.5 mm so it slides in.
 - **CD tray card.** Take the tray out. Back is the flat bottom between the two side walls, spine is the depth of a side wall, height is the inside height of the case bottom.
 - **J-card.** Front, spine, back flap, inside panel and height.
 
-**Use these sizes for new projects** stores them in the settings. **Standard sizes** puts the table values back. The fold lines, text fitting and print layout follow the new sizes.
+**Use for new projects** stores the sizes of that cover in the settings. **Standard size** puts the table values back. The fold lines, text fitting and print layout follow the new sizes.
 
 If every cover comes out about 4 % small, the size is not the problem. Something scaled the page while printing. Print the ruler page first (see Printing).
 
@@ -89,8 +92,9 @@ Since February 2026 Spotify requires the owner of a developer app to have Spotif
 2. **Import.** Pick a source, search "Artist - Album" or paste a link such as `https://www.discogs.com/release/14250330` or `https://music.apple.com/de/album/kiox/6793981376`, then choose what to apply. You can also drop an image on the preview or paste one with Ctrl+V.
 3. **Text and tracks.** Fix titles, durations and sides, or open **Edit as text…** to paste a tracklist. That editor accepts `1. Title (3:29)`, `A1 Title 3:29` or `Title<TAB>3:29`. A line `Side B` or `---` starts side B and `# Disc 2` adds a heading. CD projects hide the side buttons and warn when the tracks run past 80 minutes.
 4. **Style.** Click a colour scheme, then adjust colours, fonts and text sizes.
-5. **Images and layout.** Position the cover art for the cover shown in the preview, add a label logo (a transparent PNG/SVG can be drawn in the text colour) and choose per-cover options such as the number of J-card panels or the label's tracklist style.
-6. **Print.** The Print tab shows the actual sheets. Choose the cover types and copies, add other saved projects, then export a PDF or print directly. A project only prints the covers of its own format.
+5. **Images.** Load the album cover and a label logo. A transparent PNG/SVG logo can be drawn in the text colour.
+6. **Layout.** The Layout tab shows the settings of the cover in the preview: its arrangement, spines, own image and case size. Click items in the preview to move, resize or turn them. **Put everything back** under "Moved items" undoes all moves on that cover.
+7. **Print.** The Print tab shows the actual sheets. Choose the cover types and copies, add other saved projects, then export a PDF or print directly. A project only prints the covers of its own format.
 
 ## Printing
 
@@ -153,7 +157,7 @@ The preview and the PDF use the same renderer (`src/renderer/lib/render.js`) and
 
 ## Credits
 
-The bundled fonts come from [Fontsource](https://fontsource.org) and are licensed under the SIL Open Font License: Inter, Oswald, Bebas Neue, Anton, Archivo Black, Playfair Display, Libre Baskerville, Space Mono, Courier Prime, Special Elite, Permanent Marker and Caveat.
+The bundled fonts come from [Fontsource](https://fontsource.org). Permanent Marker, Rock Salt and Special Elite are licensed under the Apache License 2.0, all others under the SIL Open Font License. The full list is in `src/shared/fonts.js`.
 
 Record label logos are trademarks of their owners, so the app ships none. Load a logo file you are entitled to use in the Images tab, or use the label image from Discogs.
 
