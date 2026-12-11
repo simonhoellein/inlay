@@ -162,3 +162,7 @@ The bundled fonts come from [Fontsource](https://fontsource.org). Permanent Mark
 Record label logos are trademarks of their owners, so the app ships none. Load a logo file you are entitled to use in the Images tab, or use the label image from Discogs.
 
 Album data comes from [Discogs](https://www.discogs.com), the [iTunes Search API](https://performance-partners.apple.com/search-api), the [Spotify Web API](https://developer.spotify.com/documentation/web-api) and [MusicBrainz](https://musicbrainz.org) / [Cover Art Archive](https://coverartarchive.org). Respect the rights of the artists and labels; the covers you make are for your personal copies.
+
+## License
+
+Cover Generator is released under the MIT License, see [LICENSE](LICENSE). The bundled fonts keep their own licenses (see Credits).
