@@ -278,6 +278,7 @@ app.whenReady().then(async () => {
     }
     return;
   }
+  if (process.platform === 'darwin' && !app.isPackaged) app.dock.setIcon(ICON);
   ensureDesktopIntegration(ICON).catch((err) => console.warn('Could not install the desktop entry:', err.message));
   buildMenu();
   createWindow();
