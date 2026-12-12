@@ -103,7 +103,19 @@ npm version 0.2.0 -m "Release %s"   # sets the version in package.json, commits 
 git push --follow-tags
 ```
 
-The workflow checks that the tag matches the version in `package.json`, runs the tests, builds the AppImage, pacman, deb and rpm packages and creates a release with them, a checksum file and notes generated from the commits. Follow it in the Actions tab or with `gh run watch`. Running the workflow by hand from the Actions tab builds the packages without a release; they show up as a download on the run's page.
+The workflow checks that the tag matches the version in `package.json`, runs the tests, builds the AppImage, pacman, deb and rpm packages and creates a release with them, a checksum file and notes generated from merged pull requests. Follow it in the Actions tab or with `gh run watch`. Running the workflow by hand from the Actions tab builds the packages without a release; they show up as a download on the run's page.
+
+The release notes template in [`.github/release.yml`](.github/release.yml) groups pull requests by their GitHub labels:
+
+| PR label | Release notes section |
+| --- | --- |
+| `feature` or `enhancement` | New features and improvements |
+| `fix` or `bug` | Bugs |
+| `accessibility` | Accessibility |
+| `documentation` | Documentation |
+| No matching label | Other changes |
+
+Label PRs before generating the release notes and use their titles as short descriptions of the changes. The existing workflow's `--generate-notes` option and GitHub's **Generate release notes** button both use this template.
 
 ## Discogs token
 
