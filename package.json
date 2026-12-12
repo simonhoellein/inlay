@@ -26,6 +26,9 @@
       "src/**/*",
       "package.json"
     ],
+    "mac": {
+      "icon": "src/assets/icon.png"
+    },
     "linux": {
       "target": [
         "AppImage",
