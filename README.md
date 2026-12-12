@@ -70,7 +70,7 @@ Download a package from the [releases page](https://github.com/simonhoellein/cov
 
 The packages install the app to `/opt/Cover Generator`, add the `cover-generator` command and a menu entry. Remove it with `sudo pacman -R cover-generator`, `sudo apt remove cover-generator` or `sudo dnf remove cover-generator`. `SHA256SUMS.txt` on the release page lets you check a download with `sha256sum -c --ignore-missing SHA256SUMS.txt`.
 
-## Build the packages
+## Build Linux packages
 
 ```sh
 npm run dist           # AppImage, pacman, deb and rpm
@@ -79,6 +79,20 @@ npm run dist:appimage  # only the AppImage
 ```
 
 The files end up in `dist/`. The pacman package needs `bsdtar` (package `libarchive`), the rpm needs `rpmbuild` (package `rpm-tools` on Arch, `rpm` on Debian). electron-builder downloads everything else.
+
+## Build for macOS
+
+On a Mac, install the dependencies with `npm ci`, then choose an architecture:
+
+```sh
+npx electron-builder --mac --arm64      # Apple Silicon
+npx electron-builder --mac --x64        # Intel
+npx electron-builder --mac --universal  # Apple Silicon and Intel in one app
+```
+
+The output goes into `dist/`. To build only the `.app` bundle without a DMG, add `--dir` to the command. You can copy the resulting app from the `dist/mac*` directory to Applications. The `.blockmap` files are for differential updates and are not needed to run the app.
+
+For distribution to other Macs, sign and notarize the app with an Apple Developer account. macOS may block an unsigned or unnotarized app.
 
 ## Publish a release
 
