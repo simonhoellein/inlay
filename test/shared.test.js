@@ -59,15 +59,15 @@ test('packing puts items larger than the paper on their own page', () => {
 });
 
 test('recognises release URLs', () => {
-  assert.deepEqual(parseSourceUrl('https://www.discogs.com/de/release/14250330-Kummer-KIOX'), { source: 'discogs', type: 'release', id: '14250330' });
-  assert.deepEqual(parseSourceUrl('https://www.discogs.com/Kummer-KIOX/master/1638401'), { source: 'discogs', type: 'master', id: '1638401' });
-  assert.deepEqual(parseSourceUrl('[r14250330]'), { source: 'discogs', type: 'release', id: '14250330' });
-  assert.deepEqual(parseSourceUrl('https://music.apple.com/de/album/kiox/6793981376?i=1'), { source: 'itunes', type: 'album', id: '6793981376' });
+  assert.deepEqual(parseSourceUrl('https://www.discogs.com/de/release/1460518-Nine-Inch-Nails-The-Slip'), { source: 'discogs', type: 'release', id: '1460518' });
+  assert.deepEqual(parseSourceUrl('https://www.discogs.com/Nine-Inch-Nails-The-Slip/master/4714'), { source: 'discogs', type: 'master', id: '4714' });
+  assert.deepEqual(parseSourceUrl('[r1460518]'), { source: 'discogs', type: 'release', id: '1460518' });
+  assert.deepEqual(parseSourceUrl('https://music.apple.com/us/album/the-slip/1862007907?i=1'), { source: 'itunes', type: 'album', id: '1862007907' });
   assert.deepEqual(
     parseSourceUrl('https://musicbrainz.org/release/34A70242-4ea6-4a42-9910-db5452b88f1e'),
     { source: 'musicbrainz', type: 'release', id: '34a70242-4ea6-4a42-9910-db5452b88f1e' },
   );
-  assert.equal(parseSourceUrl('Kummer - KIOX'), null);
+  assert.equal(parseSourceUrl('Nine Inch Nails - The Slip'), null);
 });
 
 test('normalizeProject fills gaps in older files', () => {

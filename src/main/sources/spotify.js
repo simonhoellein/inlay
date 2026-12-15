@@ -94,7 +94,7 @@ export function mapSpotifySearch(json) {
 
 const COPYRIGHT_SYMBOL = { P: '℗', C: '©' };
 
-// Spotify sends "2019 Eklat Tonträger" or "(P) 2019 …"; print it with the proper symbol.
+// Spotify sends "2008 The Null Corporation" or "(P) 2019 …"; print it with the proper symbol.
 function copyrightLine({ text, type }) {
   const value = String(text || '').trim();
   if (!value) return '';

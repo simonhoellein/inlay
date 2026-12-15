@@ -86,13 +86,13 @@ test('Discogs credits become production lines', () => {
 test('Discogs search results split "Artist - Title"', () => {
   const [r] = mapDiscogsSearch({
     results: [{
-      id: 1, type: 'release', title: 'Kummer (2) - KIOX', year: '2019', country: 'Germany',
-      format: ['CD', 'Album', 'CD'], label: ['Eklat Tonträger'], catno: 'none', thumb: 't.jpg',
+      id: 1, type: 'release', title: 'Nine Inch Nails (2) - The Slip', year: '2008', country: 'US',
+      format: ['CD', 'Album', 'CD'], label: ['The Null Corporation'], catno: 'none', thumb: 't.jpg',
     }],
   });
   assert.deepEqual(r, {
-    source: 'discogs', type: 'release', id: '1', artist: 'Kummer', title: 'KIOX', year: '2019',
-    country: 'Germany', format: 'CD, Album', label: 'Eklat Tonträger', catno: '', thumb: 't.jpg',
+    source: 'discogs', type: 'release', id: '1', artist: 'Nine Inch Nails', title: 'The Slip', year: '2008',
+    country: 'US', format: 'CD, Album', label: 'The Null Corporation', catno: '', thumb: 't.jpg',
   });
 });
 
@@ -100,17 +100,17 @@ test('iTunes lookup maps album, multi-disc headings and artwork size', () => {
   const r = mapItunesLookup({
     results: [
       {
-        wrapperType: 'collection', collectionId: 6793981376, artistName: 'KUMMER', collectionName: 'KIOX',
-        copyright: '℗ 2019 Eklat Tonträger', releaseDate: '2019-10-10T07:00:00Z', country: 'DEU',
+        wrapperType: 'collection', collectionId: 1862007907, artistName: 'Nine Inch Nails', collectionName: 'The Slip',
+        copyright: '℗ 2008 The Null Corporation', releaseDate: '2008-05-05T07:00:00Z', country: 'USA',
         artworkUrl100: 'https://is1-ssl.mzstatic.com/image/thumb/x/cover.jpg/100x100bb.jpg',
       },
-      { wrapperType: 'track', trackName: 'B', trackTimeMillis: 209999, discNumber: 2, trackNumber: 1, artistName: 'KUMMER' },
-      { wrapperType: 'track', trackName: 'A', trackTimeMillis: 118871, discNumber: 1, trackNumber: 1, artistName: 'KUMMER' },
+      { wrapperType: 'track', trackName: 'B', trackTimeMillis: 209999, discNumber: 2, trackNumber: 1, artistName: 'Nine Inch Nails' },
+      { wrapperType: 'track', trackName: 'A', trackTimeMillis: 118871, discNumber: 1, trackNumber: 1, artistName: 'Nine Inch Nails' },
     ],
   });
-  assert.equal(r.label, 'Eklat Tonträger');
-  assert.equal(r.year, '2019');
-  assert.equal(r.production, '℗ 2019 Eklat Tonträger');
+  assert.equal(r.label, 'The Null Corporation');
+  assert.equal(r.year, '2008');
+  assert.equal(r.production, '℗ 2008 The Null Corporation');
   assert.equal(r.coverUrl, 'https://is1-ssl.mzstatic.com/image/thumb/x/cover.jpg/2400x2400bb.jpg');
   assert.deepEqual(r.tracks.map((x) => [x.title, x.duration, Boolean(x.heading)]), [
     ['Disc 1', '', true], ['A', '1:58', false], ['Disc 2', '', true], ['B', '3:29', false],
@@ -119,7 +119,7 @@ test('iTunes lookup maps album, multi-disc headings and artwork size', () => {
 });
 
 test('copyright strings reduce to the label name', () => {
-  assert.equal(labelFromCopyright('℗ 2019 Eklat Tonträger'), 'Eklat Tonträger');
+  assert.equal(labelFromCopyright('℗ 2008 The Null Corporation'), 'The Null Corporation');
   assert.equal(labelFromCopyright('(P) 2001 Columbia Records'), 'Columbia Records');
   assert.equal(labelFromCopyright('Capitol Records'), 'Capitol Records');
   assert.equal(itunesArtwork('https://x/y.jpg/100x100bb.png', 1200), 'https://x/y.jpg/1200x1200bb.jpg');
@@ -156,34 +156,34 @@ test('MusicBrainz release keeps cassette sides and links Discogs', () => {
 });
 
 test('MusicBrainz query uses fields for "Artist - Album"', () => {
-  assert.equal(buildMbQuery('Kummer - KIOX'), 'artist:"Kummer" AND release:"KIOX"');
-  assert.equal(buildMbQuery('kummer kiox'), 'kummer kiox');
+  assert.equal(buildMbQuery('Nine Inch Nails - The Slip'), 'artist:"Nine Inch Nails" AND release:"The Slip"');
+  assert.equal(buildMbQuery('nine inch nails the slip'), 'nine inch nails the slip');
 });
 
 test('Spotify album maps tracks, discs, copyrights and the hi-res cover', () => {
   const album = {
     id: 'abc',
-    name: 'KIOX',
+    name: 'The Slip',
     album_type: 'album',
-    artists: [{ name: 'KUMMER' }, { name: 'Max Raabe' }],
-    release_date: '2019-10-11',
-    external_ids: { upc: '4019589004176' },
-    copyrights: [{ text: '2019 Eklat Tonträger', type: 'C' }, { text: '(P) 2019 Eklat Tonträger', type: 'P' }],
+    artists: [{ name: 'Nine Inch Nails' }, { name: 'Atticus Ross' }],
+    release_date: '2008-05-05',
+    external_ids: { upc: '766929934719' },
+    copyrights: [{ text: '2008 The Null Corporation', type: 'C' }, { text: '(P) 2008 The Null Corporation', type: 'P' }],
     images: [
       { url: 'https://i.scdn.co/image/ab67616d00004851aaa', width: 64 },
       { url: 'https://i.scdn.co/image/ab67616d0000b273aaa', width: 640 },
     ],
   };
   const tracks = [
-    { name: 'B', duration_ms: 209999, disc_number: 2, track_number: 1, artists: [{ name: 'KUMMER' }] },
-    { name: 'A', duration_ms: 118871, disc_number: 1, track_number: 1, artists: [{ name: 'KUMMER' }] },
+    { name: 'B', duration_ms: 209999, disc_number: 2, track_number: 1, artists: [{ name: 'Nine Inch Nails' }] },
+    { name: 'A', duration_ms: 118871, disc_number: 1, track_number: 1, artists: [{ name: 'Nine Inch Nails' }] },
   ];
   const r = mapSpotifyAlbum(album, tracks);
-  assert.equal(r.artist, 'KUMMER & Max Raabe');
-  assert.equal(r.year, '2019');
-  assert.equal(r.label, 'Eklat Tonträger');
-  assert.equal(r.barcode, '4019589004176');
-  assert.equal(r.production, '℗ 2019 Eklat Tonträger\n© 2019 Eklat Tonträger');
+  assert.equal(r.artist, 'Nine Inch Nails & Atticus Ross');
+  assert.equal(r.year, '2008');
+  assert.equal(r.label, 'The Null Corporation');
+  assert.equal(r.barcode, '0766929934719');
+  assert.equal(r.production, '℗ 2008 The Null Corporation\n© 2008 The Null Corporation');
   assert.equal(r.coverUrl, 'https://i.scdn.co/image/ab67616d000082c1aaa');
   assert.equal(r.coverFallbackUrl, 'https://i.scdn.co/image/ab67616d0000b273aaa');
   assert.deepEqual(r.tracks.map((t) => [t.title, t.duration, Boolean(t.heading)]), [
@@ -192,16 +192,16 @@ test('Spotify album maps tracks, discs, copyrights and the hi-res cover', () => 
 });
 
 test('Spotify search results and query filters', () => {
-  assert.equal(buildSpotifyQuery('Kummer - "KIOX"'), 'album:"KIOX" artist:"Kummer"');
-  assert.equal(buildSpotifyQuery('kummer kiox'), 'kummer kiox');
+  assert.equal(buildSpotifyQuery('Nine Inch Nails - "The Slip"'), 'album:"The Slip" artist:"Nine Inch Nails"');
+  assert.equal(buildSpotifyQuery('nine inch nails the slip'), 'nine inch nails the slip');
   const [r] = mapSpotifySearch({
     albums: {
-      items: [{ id: 'x', name: 'KIOX', album_type: 'album', total_tracks: 12, release_date: '2019', artists: [{ name: 'KUMMER' }], images: [{ url: 'big', width: 640 }, { url: 'small', width: 64 }] }, null],
+      items: [{ id: 'x', name: 'The Slip', album_type: 'album', total_tracks: 10, release_date: '2008', artists: [{ name: 'Nine Inch Nails' }], images: [{ url: 'big', width: 640 }, { url: 'small', width: 64 }] }, null],
     },
   });
   assert.deepEqual(r, {
-    source: 'spotify', type: 'album', id: 'x', artist: 'KUMMER', title: 'KIOX', year: '2019', country: '',
-    format: 'Album · 12 tracks', label: '', catno: '', thumb: 'small',
+    source: 'spotify', type: 'album', id: 'x', artist: 'Nine Inch Nails', title: 'The Slip', year: '2008', country: '',
+    format: 'Album · 10 tracks', label: '', catno: '', thumb: 'small',
   });
 });
 

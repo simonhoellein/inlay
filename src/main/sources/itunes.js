@@ -10,7 +10,7 @@ export function itunesArtwork(url, size = 2400) {
   return url.replace(/\/\d+x\d+(bb)?(-\d+)?\.(jpg|png|webp)$/i, `/${size}x${size}bb.jpg`);
 }
 
-// "℗ 2019 Eklat Tonträger" -> "Eklat Tonträger"
+// "℗ 2008 The Null Corporation" -> "The Null Corporation"
 export function labelFromCopyright(copyright) {
   return String(copyright || '')
     .replace(/^(?:\s*(?:℗|©|\([pc]\))\s*)+/iu, '')
