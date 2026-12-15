@@ -10,7 +10,7 @@ The tests use the Node.js test runner and cover the parts without a UI: tracklis
 
 The album test data uses Nine Inch Nails' "The Slip" (2008). The band released the album and its artwork under the [Creative Commons BY-NC-SA 3.0 US](https://creativecommons.org/licenses/by-nc-sa/3.0/us/) license.
 
-Pull requests run the tests and a syntax check of every file in `src` (`.github/workflows/test.yml`).
+Pull requests and pushes to `main` run the tests and a syntax check of every file in `src` (`.github/workflows/test.yml`).
 
 ## Code layout
 

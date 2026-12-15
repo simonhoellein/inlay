@@ -13,8 +13,9 @@ GitHub generates the release notes from the pull requests merged since the last 
 | `enhancement` | 🌟 Enhancements |
 | `bug` | 🐛 Bugs |
 | `documentation` | 📚 Documentation |
+| any other label, or none | 🧩 Other Changes |
 
-A pull request without one of these labels does not appear in the notes. Label each one before merging. Its title becomes the line in the notes, so write it as a short description of the change.
+Label each pull request before merging. Its title becomes the line in the notes, so write it as a short description of the change.
 
 ## Publish a version
 

@@ -1,5 +1,10 @@
 # Inlay
 
+[![Latest release](https://img.shields.io/github/v/release/simonhoellein/inlay?sort=semver)](https://github.com/simonhoellein/inlay/releases/latest)
+[![Release date](https://img.shields.io/github/release-date/simonhoellein/inlay)](https://github.com/simonhoellein/inlay/releases/latest)
+[![Tests](https://github.com/simonhoellein/inlay/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/simonhoellein/inlay/actions/workflows/test.yml)
+[![License: MIT](https://img.shields.io/github/license/simonhoellein/inlay)](LICENSE)
+
 Inlay is a desktop app for printable CD inserts, CD tray cards, cassette J-cards and CD labels. Import an album from Discogs, Apple Music, Spotify or MusicBrainz, pick a colour scheme taken from the cover art, and print at real size or export a PDF with crop and fold marks.
 
 Everything except the album search works offline.
