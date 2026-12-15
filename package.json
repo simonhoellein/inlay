@@ -1,7 +1,7 @@
 {
   "name": "cover-generator",
   "productName": "Cover Generator",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Offline desktop tool for printable CD inserts, CD tray cards, CD labels and cassette J-cards",
   "main": "src/main/main.js",
   "desktopName": "org.shoellein.CoverGenerator.desktop",
