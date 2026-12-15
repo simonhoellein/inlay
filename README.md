@@ -129,6 +129,12 @@ The token is stored in `~/.config/Cover Generator/settings.json`. When the syste
 
 Apple Music and MusicBrainz need no account. Set the store country in Settings if an album is missing from the default store.
 
+## Update check
+
+Settings shows the installed version and whether a newer GitHub release exists, with a link to its release page. **Check for updates** asks again; otherwise the answer is cached for 30 minutes. Nothing is downloaded or installed automatically.
+
+The repository is private, so GitHub hides its releases from anonymous requests. Create a [fine-grained personal access token](https://github.com/settings/personal-access-tokens/new) limited to `simonhoellein/cover-generator` with the read-only repository permission **Contents**, paste it into Settings and save. It is stored and encrypted like the Discogs token and only goes to `api.github.com`. Without a token, Settings says so instead of guessing; a token that GitHub rejects or that cannot see the repository gets its own message.
+
 ## Spotify
 
 A pasted Spotify album link works without an account and imports the album title and the cover art (2000 × 2000 px when Spotify has it, otherwise 640 px). Searching Spotify and importing the artist, tracklist, ℗/© lines and barcode needs a Spotify developer app:

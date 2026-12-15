@@ -5,8 +5,9 @@ import { fileURLToPath } from 'node:url';
 import fontList from 'font-list';
 
 import { assertHttps, getImageDataUrl } from './http.js';
-import { publicSettings, updateSettings, getDiscogsToken, getSpotifyCredentials } from './settings.js';
+import { publicSettings, updateSettings, getDiscogsToken, getGithubToken, getSpotifyCredentials } from './settings.js';
 import { openProject, openProjects, saveProject, loadAutosave, writeAutosave, writeAutosaveSync, safeFileName } from './projects.js';
+import { checkForUpdate, resetUpdateCache } from './updates.js';
 import { runPrintJob } from './printing.js';
 import { ensureDesktopIntegration } from './desktop.js';
 import { searchDiscogs, lookupDiscogs, discogsLabelImage } from './sources/discogs.js';
@@ -51,7 +52,13 @@ async function settingsForLookup() {
 }
 
 handle('settings:get', () => publicSettings());
-handle('settings:set', (patch) => updateSettings(patch));
+handle('settings:set', async (patch) => {
+  const result = await updateSettings(patch);
+  if ('githubToken' in (patch || {})) resetUpdateCache();
+  return result;
+});
+handle('app:version', () => app.getVersion());
+handle('app:checkUpdate', async (force) => checkForUpdate(app.getVersion(), await getGithubToken(), { force: Boolean(force) }));
 
 handle('meta:search', async ({ source, query }) => {
   const q = String(query || '').trim();

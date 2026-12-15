@@ -559,6 +559,10 @@ document.addEventListener('paste', (e) => {
 const settingsDialog = $('settingsDialog');
 
 function openSettings() {
+  $('setGithubToken').value = '';
+  $('setGithubToken').placeholder = settings.hasGithubToken ? 'A token is stored. Paste a new one to replace it.' : 'Paste your token here';
+  $('clearGithubRow').hidden = !settings.hasGithubToken;
+  $('setClearGithub').checked = false;
   $('setToken').value = '';
   $('setToken').placeholder = settings.hasDiscogsToken ? 'A token is stored. Paste a new one to replace it.' : 'Paste your token here';
   $('clearTokenRow').hidden = !settings.hasDiscogsToken;
@@ -575,7 +579,57 @@ function openSettings() {
   $('setAutoColors').checked = settings.autoColors !== false;
   settingsDialog.returnValue = '';
   settingsDialog.showModal();
+  checkUpdate(false);
 }
+
+let updateRun = 0;
+
+async function checkUpdate(force) {
+  const run = (updateRun += 1);
+  const status = $('updateStatus');
+  const button = $('btnCheckUpdate');
+  status.className = 'hint';
+  status.textContent = 'Checking GitHub for releases…';
+  button.disabled = true;
+  try {
+    const info = await api.checkUpdate(force);
+    if (run !== updateRun) return;
+    $('aboutVersion').textContent = info.current;
+    status.replaceChildren();
+    if (info.status === 'behind') {
+      status.classList.add('update-behind');
+      status.append(`Version ${info.latest} is available. You are running ${info.current}. `);
+      const link = document.createElement('a');
+      link.href = '#';
+      link.dataset.external = info.url;
+      link.textContent = 'Open the release page';
+      status.append(link);
+    } else if (info.status === 'current') {
+      status.classList.add('update-current');
+      status.textContent = 'You are running the latest release.';
+    } else if (info.status === 'none') {
+      status.textContent = 'No release has been published on GitHub yet.';
+    } else if (info.status === 'needsToken') {
+      status.textContent = 'Add a GitHub token above and save to check for new releases. The repository is private.';
+    } else if (info.status === 'badToken') {
+      status.classList.add('update-behind');
+      status.textContent = 'GitHub rejected the stored token. It may have expired or been revoked.';
+    } else if (info.status === 'noAccess') {
+      status.classList.add('update-behind');
+      status.textContent = 'The stored token cannot read simonhoellein/cover-generator. Give it the "Contents" read permission for that repository.';
+    } else {
+      status.textContent = `The latest release (${info.latest}) has no comparable version number.`;
+    }
+  } catch (err) {
+    if (run !== updateRun) return;
+    api.appVersion().then((v) => { $('aboutVersion').textContent = v; }).catch(() => {});
+    status.textContent = `Could not check for updates: ${err.message}`;
+  } finally {
+    if (run === updateRun) button.disabled = false;
+  }
+}
+
+$('btnCheckUpdate').addEventListener('click', () => checkUpdate(true));
 
 settingsDialog.addEventListener('close', async () => {
   if (settingsDialog.returnValue !== 'save') return;
@@ -585,6 +639,9 @@ settingsDialog.addEventListener('close', async () => {
     maxArtPx: Number($('setMaxArt').value),
     autoColors: $('setAutoColors').checked,
   };
+  const githubToken = $('setGithubToken').value.trim();
+  if (githubToken) patch.githubToken = githubToken;
+  else if ($('setClearGithub').checked) patch.githubToken = '';
   const token = $('setToken').value.trim();
   if (token) patch.discogsToken = token;
   else if ($('setClearToken').checked) patch.discogsToken = '';

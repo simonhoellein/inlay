@@ -42,7 +42,7 @@ async function persist() {
 
 // Credentials stay in the main process; the renderer only learns whether they are set.
 // They are encrypted with the system keyring when one is available.
-const SECRETS = ['discogsToken', 'spotifyClientId', 'spotifyClientSecret'];
+const SECRETS = ['githubToken', 'discogsToken', 'spotifyClientId', 'spotifyClientSecret'];
 
 export async function publicSettings() {
   const s = await load();
@@ -53,6 +53,7 @@ export async function publicSettings() {
   }
   return {
     ...out,
+    hasGithubToken: Boolean(s.githubToken || s.githubTokenEnc),
     hasDiscogsToken: Boolean(s.discogsToken || s.discogsTokenEnc),
     hasSpotify: Boolean((s.spotifyClientId || s.spotifyClientIdEnc) && (s.spotifyClientSecret || s.spotifyClientSecretEnc)),
   };
@@ -71,6 +72,7 @@ async function getSecret(key) {
   return s[key] || '';
 }
 
+export const getGithubToken = () => getSecret('githubToken');
 export const getDiscogsToken = () => getSecret('discogsToken');
 
 export async function getSpotifyCredentials() {
