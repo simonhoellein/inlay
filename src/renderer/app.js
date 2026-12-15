@@ -409,7 +409,7 @@ window.addEventListener('beforeunload', () => {
 
 function updateTitle() {
   const name = projectTitle(store.get());
-  document.title = `${ui.dirty ? '• ' : ''}${name} – Cover Generator`;
+  document.title = `${ui.dirty ? '• ' : ''}${name} – Inlay`;
   $('btnUndo').disabled = !store.canUndo();
   $('btnRedo').disabled = !store.canRedo();
 }
@@ -616,7 +616,7 @@ async function checkUpdate(force) {
       status.textContent = 'GitHub rejected the stored token. It may have expired or been revoked.';
     } else if (info.status === 'noAccess') {
       status.classList.add('update-behind');
-      status.textContent = 'The stored token cannot read simonhoellein/cover-generator. Give it the "Contents" read permission for that repository.';
+      status.textContent = 'The stored token cannot read simonhoellein/inlay. Give it the "Contents" read permission for that repository.';
     } else {
       status.textContent = `The latest release (${info.latest}) has no comparable version number.`;
     }

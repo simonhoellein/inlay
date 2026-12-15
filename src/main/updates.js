@@ -4,7 +4,7 @@
 import { getJson, HttpError } from './http.js';
 import { compareVersions } from '../shared/version.js';
 
-export const RELEASES_REPO = 'simonhoellein/cover-generator';
+export const RELEASES_REPO = 'simonhoellein/inlay';
 const API = `https://api.github.com/repos/${RELEASES_REPO}`;
 const RELEASES_PAGE = `https://github.com/${RELEASES_REPO}/releases`;
 

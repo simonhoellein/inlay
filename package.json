@@ -1,10 +1,10 @@
 {
-  "name": "cover-generator",
-  "productName": "Cover Generator",
+  "name": "inlay",
+  "productName": "Inlay",
   "version": "0.2.0",
   "description": "Offline desktop tool for printable CD inserts, CD tray cards, CD labels and cassette J-cards",
   "main": "src/main/main.js",
-  "desktopName": "org.shoellein.CoverGenerator.desktop",
+  "desktopName": "org.shoellein.Inlay.desktop",
   "type": "module",
   "license": "MIT",
   "author": {
@@ -20,8 +20,8 @@
     "dist:pacman": "electron-builder --linux pacman"
   },
   "build": {
-    "appId": "org.shoellein.CoverGenerator",
-    "productName": "Cover Generator",
+    "appId": "org.shoellein.Inlay",
+    "productName": "Inlay",
     "files": [
       "src/**/*",
       "package.json"
@@ -38,18 +38,18 @@
       ],
       "category": "Graphics",
       "icon": "src/assets/icon.png",
-      "executableName": "cover-generator",
+      "executableName": "inlay",
       "syncDesktopName": true,
       "maintainer": "Simon Hoellein <simonhoellein@users.noreply.github.com>",
       "synopsis": "Printable CD inserts, tray cards, CD labels and cassette J-cards",
       "desktop": {
         "entry": {
-          "Name": "Cover Generator",
-          "StartupWMClass": "org.shoellein.CoverGenerator"
+          "Name": "Inlay",
+          "StartupWMClass": "org.shoellein.Inlay"
         }
       }
     },
-    "artifactName": "cover-generator-${version}-${arch}.${ext}",
+    "artifactName": "inlay-${version}-${arch}.${ext}",
     "publish": null
   },
   "dependencies": {
@@ -107,10 +107,10 @@
     "electron": "^45.7.0",
     "electron-builder": "^26.18.0"
   },
-  "homepage": "https://github.com/simonhoellein/cover-generator",
+  "homepage": "https://github.com/simonhoellein/inlay",
   "repository": {
     "type": "git",
-    "url": "https://github.com/simonhoellein/cover-generator.git"
+    "url": "https://github.com/simonhoellein/inlay.git"
   },
   "overrides": {
     "tar": "^8.0.2",

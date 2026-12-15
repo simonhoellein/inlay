@@ -131,7 +131,7 @@ function jobEntries(entries, options = {}) {
 handle('pdf:export', async ({ entries, options }) => {
   const list = jobEntries(entries, options);
   let name = list.length === 1 ? projectTitle(list[0].project) : 'Covers';
-  if (options.testPage === 'ruler') name = 'Cover Generator scale test';
+  if (options.testPage === 'ruler') name = 'Inlay scale test';
   const res = await dialog.showSaveDialog(mainWindow, {
     defaultPath: `${safeFileName(name)}.pdf`,
     filters: [{ name: 'PDF', extensions: ['pdf'] }],
@@ -223,7 +223,7 @@ function createWindow() {
     minWidth: 1100,
     minHeight: 680,
     backgroundColor: '#16161a',
-    title: 'Cover Generator',
+    title: 'Inlay',
     icon: ICON,
     webPreferences: {
       preload: PRELOAD,
@@ -249,7 +249,7 @@ function cliArgs(name) {
   return process.argv.flatMap((arg, i) => (arg === name && process.argv[i + 1] ? [process.argv[i + 1]] : []));
 }
 
-// cover-generator --export a.cover.json [--export b.cover.json] --out covers.pdf
+// inlay --export a.cover.json [--export b.cover.json] --out covers.pdf
 //   [--templates insert,tray,jcard,label] [--paper A4|Letter|A3] [--labels herma5115|plain]
 async function runCliExport(projectPaths) {
   const projects = [];

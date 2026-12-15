@@ -12,7 +12,7 @@ const SPINE_STYLES = [
   ['album', 'Album title only'],
 ];
 
-const SECTIONS_KEY = 'cover-generator.sections';
+const SECTIONS_KEY = 'inlay.sections';
 
 export function initLayoutPanel(app) {
   const { store } = app;

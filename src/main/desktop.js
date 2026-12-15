@@ -7,8 +7,8 @@ import path from 'node:path';
 // which Electron takes from `desktopName` in package.json. They look up a .desktop file of
 // that name, so the app installs one into the user's data folder, together with its icon.
 
-export const APP_ID = 'org.shoellein.CoverGenerator';
-const MARKER = 'X-Cover-Generator-Managed=true';
+export const APP_ID = 'org.shoellein.Inlay';
+const MARKER = 'X-Inlay-Managed=true';
 const ICON_SIZES = [512, 256, 128, 64, 48, 32];
 
 // Desktop Entry Exec quoting: quote each argument, then escape backslashes for the string value.
@@ -27,7 +27,7 @@ export function desktopEntry(command) {
   return [
     '[Desktop Entry]',
     'Type=Application',
-    'Name=Cover Generator',
+    'Name=Inlay',
     'Comment=Printable CD inserts, tray cards, cassette J-cards and CD labels',
     `Exec=${command.map(execArg).join(' ')}`,
     `Icon=${APP_ID}`,
@@ -52,7 +52,7 @@ async function writeIfChanged(file, data) {
 }
 
 export async function ensureDesktopIntegration(iconPath) {
-  if (process.platform !== 'linux' || process.env.COVER_GENERATOR_NO_DESKTOP_ENTRY) return;
+  if (process.platform !== 'linux' || process.env.INLAY_NO_DESKTOP_ENTRY) return;
   // Installed packages (pacman, deb, rpm) bring their own menu entry and icons.
   if (app.isPackaged && !process.env.APPIMAGE) return;
   const dataHome = process.env.XDG_DATA_HOME || path.join(os.homedir(), '.local', 'share');

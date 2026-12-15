@@ -13,7 +13,7 @@ test('compareVersions orders releases numerically', () => {
 });
 
 test('describeRelease reports behind, current, ahead and missing releases', () => {
-  const release = { tag_name: 'v0.3.0', html_url: 'https://github.com/simonhoellein/cover-generator/releases/tag/v0.3.0' };
+  const release = { tag_name: 'v0.3.0', html_url: 'https://github.com/simonhoellein/inlay/releases/tag/v0.3.0' };
   assert.equal(describeRelease('0.2.0', release).status, 'behind');
   assert.equal(describeRelease('0.2.0', release).latest, '0.3.0');
   assert.equal(describeRelease('0.3.0', release).status, 'current');

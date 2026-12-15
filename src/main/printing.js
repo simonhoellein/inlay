@@ -42,10 +42,10 @@ function runLp(args) {
 // printer's printable area (about 96 % with 4 mm margins). The PDF goes to CUPS with
 // scaling switched off and the paper size set, so every millimetre stays a millimetre.
 async function printWithCups(pdf, { printer, copies, pageSize }) {
-  const file = path.join(os.tmpdir(), `cover-generator-${process.pid}-${Date.now()}.pdf`);
+  const file = path.join(os.tmpdir(), `inlay-${process.pid}-${Date.now()}.pdf`);
   await fs.writeFile(file, pdf, { mode: 0o600 });
   try {
-    const args = ['-t', 'Cover Generator', '-n', String(clampCopies(copies)),
+    const args = ['-t', 'Inlay', '-n', String(clampCopies(copies)),
       '-o', 'print-scaling=none', '-o', `media=${PAGE_SIZES.has(pageSize) ? pageSize : 'A4'}`];
     if (printer) args.unshift('-d', printer);
     await runLp([...args, '--', file]);

@@ -146,10 +146,10 @@ function rulerPage(paper) {
   const y0 = 50;
   const lenX = Math.floor((paper.w - x0 - 15) / 10) * 10;
   const lenY = Math.floor((paper.h - y0 - 20) / 10) * 10;
-  svgText(node, x0, 18, 'Cover Generator · scale test', { size: 5, weight: 700 });
+  svgText(node, x0, 18, 'Inlay · scale test', { size: 5, weight: 700 });
   svgText(node, x0, 26, `The horizontal ruler must measure exactly ${lenX} mm, the vertical one ${lenY} mm,`);
   svgText(node, x0, 31, 'and the square exactly 100 × 100 mm. If they come out shorter, the page was scaled.');
-  svgText(node, x0, 36, 'Print from Cover Generator, or set the print dialog to "Actual size" / scaling "None".');
+  svgText(node, x0, 36, 'Print from Inlay, or set the print dialog to "Actual size" / scaling "None".');
   for (let i = 0; i <= lenX; i += 1) {
     const tick = i % 10 === 0 ? 6 : i % 5 === 0 ? 4 : 2.2;
     line(node, x0 + i, y0 - 6, x0 + i, y0 - 6 + tick);

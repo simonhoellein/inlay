@@ -1,7 +1,7 @@
 // Small fetch wrapper for the main process: user agent, per-host rate limits,
 // timeouts and image downloads as data URLs.
 
-export const USER_AGENT = 'CoverGenerator/0.1.0 ( local desktop app )';
+export const USER_AGENT = 'Inlay/0.1.0 ( local desktop app )';
 
 const MIN_INTERVAL_MS = {
   'musicbrainz.org': 1100,
