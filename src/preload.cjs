@@ -7,6 +7,8 @@ const invoke = (channel) => (payload) => ipcRenderer.invoke(channel, payload);
 contextBridge.exposeInMainWorld('bridge', {
   getSettings: invoke('settings:get'),
   setSettings: invoke('settings:set'),
+  appVersion: invoke('app:version'),
+  checkUpdate: invoke('app:checkUpdate'),
   search: invoke('meta:search'),
   lookup: invoke('meta:lookup'),
   fetchImage: invoke('meta:image'),

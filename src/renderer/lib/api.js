@@ -15,6 +15,8 @@ const call = (fn) => (payload) => fn(payload).then(unwrap);
 export const api = {
   getSettings: () => call(bridge.getSettings)(),
   setSettings: call(bridge.setSettings),
+  appVersion: () => call(bridge.appVersion)(),
+  checkUpdate: (force) => call(bridge.checkUpdate)(force),
   search: (source, query) => call(bridge.search)({ source, query }),
   lookup: (source, id, type) => call(bridge.lookup)({ source, id, type }),
   fetchImage: call(bridge.fetchImage),

@@ -376,6 +376,28 @@ input[type='checkbox'] {
   font-size: 12px;
 }
 
+.about {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 14px 0 4px;
+  padding-top: 12px;
+  border-top: 1px solid var(--ui-border, #333);
+}
+
+.about .hint {
+  flex: 1;
+  margin: 0;
+}
+
+.about .update-behind {
+  color: #e9b949;
+}
+
+.about .update-current {
+  color: #7cc98a;
+}
+
 .notice {
   margin: 8px 0;
   padding: 9px 11px;
