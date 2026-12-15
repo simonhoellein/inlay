@@ -1,19 +1,21 @@
 changelog:
   categories:
-    - title: New features and improvements
+    - title: 🚨 Breaking Changes
       labels:
-        - feature
+        - changelog:breaking-change
+
+    - title: 🔒 Security
+      labels:
+        - changelog:security
+
+    - title: 🌟 Enhancements
+      labels:
         - enhancement
-    - title: Bugs
+
+    - title: 🐛 Bugs
       labels:
-        - fix
         - bug
-    - title: Accessibility
-      labels:
-        - accessibility
-    - title: Documentation
+
+    - title: 📚 Documentation
       labels:
         - documentation
-    - title: Other changes
-      labels:
-        - '*'

@@ -1,5 +1,6 @@
-# Builds the Linux packages. A pushed tag like v0.2.0 publishes them as a GitHub release;
-# a manual run (Actions tab, "Run workflow") only builds them and keeps them as artifacts.
+# Builds the Linux packages. A pushed tag like v0.2.0 attaches them to a draft GitHub release
+# with generated notes, which you review and publish by hand. A manual run (Actions tab,
+# "Run workflow") only builds them and keeps them as artifacts.
 name: Release
 
 on:
@@ -43,7 +44,7 @@ jobs:
 
       - uses: actions/upload-artifact@v5
         with:
-          name: cover-generator-linux
+          name: inlay-linux
           path: |
             dist/*.AppImage
             dist/*.pacman
@@ -51,10 +52,18 @@ jobs:
             dist/*.rpm
             dist/SHA256SUMS.txt
 
-      - name: Publish the release
+      # A re-run replaces the files of the existing draft and keeps its edited notes.
+      - name: Create the draft release
         if: startsWith(github.ref, 'refs/tags/')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" --title "Cover Generator ${GITHUB_REF_NAME#v}" --generate-notes \
-            dist/*.AppImage dist/*.pacman dist/*.deb dist/*.rpm dist/SHA256SUMS.txt
+          files=(dist/*.AppImage dist/*.pacman dist/*.deb dist/*.rpm dist/SHA256SUMS.txt)
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" "${files[@]}" --clobber
+          else
+            prerelease=()
+            [[ "$GITHUB_REF_NAME" == *-* ]] && prerelease=(--prerelease)
+            gh release create "$GITHUB_REF_NAME" --draft --verify-tag "${prerelease[@]}" \
+              --title "Inlay ${GITHUB_REF_NAME#v}" --generate-notes "${files[@]}"
+          fi
