@@ -36,14 +36,20 @@ The [usage guide](docs/usage.md) describes each feature in detail.
 
 ## Install
 
-Download the package for your distribution from the [releases page](https://github.com/simonhoellein/inlay/releases):
+On Arch, CachyOS and Manjaro, install the [`inlay-bin`](https://aur.archlinux.org/packages/inlay-bin) package from the AUR with an AUR helper. Your system update then also updates Inlay:
+
+```sh
+yay -S inlay-bin
+```
+
+On other systems, download the package for your distribution from the [releases page](https://github.com/simonhoellein/inlay/releases). Each release has packages for x86_64 (`x64`, `amd64`, `x86_64`) and 64-bit ARM (`arm64`, `aarch64`):
 
 | System | Install |
 | --- | --- |
-| Arch, CachyOS, Manjaro | `sudo pacman -U inlay-<version>-x64.pacman` |
-| Debian, Ubuntu | `sudo apt install ./inlay-<version>-amd64.deb` |
-| Fedora, openSUSE | `sudo dnf install ./inlay-<version>-x86_64.rpm` |
-| Any distribution | `chmod +x inlay-<version>-x86_64.AppImage`, then run the file |
+| Debian, Ubuntu, Raspberry Pi OS (64-bit) | `sudo apt install ./inlay-<version>-<arch>.deb` |
+| Fedora, openSUSE | `sudo dnf install ./inlay-<version>-<arch>.rpm` |
+| Arch without the AUR | `sudo pacman -U inlay-<version>-<arch>.pacman` |
+| Any distribution | `chmod +x inlay-<version>-<arch>.AppImage`, then run the file |
 
 There is no prebuilt macOS package. To run Inlay from source you need Node.js 20 or newer:
 

@@ -1,6 +1,7 @@
-# Builds the Linux packages. A pushed tag like v0.2.0 attaches them to a draft GitHub release
-# with generated notes, which you review and publish by hand. A manual run (Actions tab,
-# "Run workflow") only builds them and keeps them as artifacts.
+# Builds the Linux packages for x64 and arm64, each on a runner of that architecture. A pushed
+# tag like v0.2.0 attaches them to a draft GitHub release with generated notes, which you
+# review and publish by hand. A manual run (Actions tab, "Run workflow") only builds them and
+# keeps them as one artifact per architecture.
 # The build job runs npm ci and the build with a read-only token, so dependency install
 # scripts never see a token that can write to the repository. Only the release job, which
 # runs no project code, gets write access.
@@ -16,7 +17,14 @@ permissions:
 
 jobs:
   build:
-    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        include:
+          - arch: x64
+            runner: ubuntu-24.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -42,20 +50,18 @@ jobs:
 
       - run: npm ci
       - run: npm test
-      - run: npm run dist
-
-      - name: Checksums
-        run: cd dist && sha256sum *.AppImage *.pacman *.deb *.rpm > SHA256SUMS.txt && cat SHA256SUMS.txt
+      - run: npm run dist -- "--$ARCH"
+        env:
+          ARCH: ${{ matrix.arch }}
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: inlay-linux
+          name: inlay-linux-${{ matrix.arch }}
           path: |
             dist/*.AppImage
             dist/*.pacman
             dist/*.deb
             dist/*.rpm
-            dist/SHA256SUMS.txt
           if-no-files-found: error
 
   release:
@@ -67,8 +73,12 @@ jobs:
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: inlay-linux
+          pattern: inlay-linux-*
+          merge-multiple: true
           path: dist
+
+      - name: Checksums
+        run: cd dist && sha256sum *.AppImage *.pacman *.deb *.rpm > SHA256SUMS.txt && cat SHA256SUMS.txt
 
       # A re-run replaces the files of the existing draft and keeps its edited notes.
       - name: Create the draft release

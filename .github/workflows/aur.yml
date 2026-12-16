@@ -1,0 +1,103 @@
+# Updates the AUR package inlay-bin when a release is published. The package repackages the
+# release's .pacman files, so it can only be built once they are public. Pre-releases are
+# skipped because pacman versions cannot contain their hyphen. A manual run (Actions tab,
+# "Run workflow") pushes a given release again, with a raised pkgrel for a packaging fix.
+# Needs the secret AUR_SSH_PRIVATE_KEY, see docs/releasing.md.
+name: AUR
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag, e.g. v0.3.0
+        required: true
+      pkgrel:
+        description: Package release, raise it to ship a packaging fix for the same version
+        default: '1'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: aur
+
+jobs:
+  publish:
+    if: github.event_name == 'workflow_dispatch' || !github.event.release.prerelease
+    runs-on: ubuntu-24.04
+    container: archlinux:base-devel
+    defaults:
+      run:
+        shell: bash
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+      PKGREL: ${{ inputs.pkgrel || '1' }}
+    steps:
+      - name: Check the tag
+        run: |
+          if [[ ! "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Not a release tag: $TAG" >&2
+            exit 1
+          fi
+
+      - name: Install tools
+        run: pacman -Syu --noconfirm --needed git openssh
+
+      # The packaging script comes from the commit the workflow runs on: the release commit, or
+      # for a manual run the chosen branch, which may hold a packaging fix.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # makepkg refuses to run as root.
+      - name: Write the PKGBUILD
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/SHA256SUMS.txt" \
+            "https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/SHA256SUMS.txt"
+          useradd -m builder
+          install -d -o builder /tmp/aur
+          scripts/aur-pkgbuild.sh "${TAG#v}" "$RUNNER_TEMP/SHA256SUMS.txt" "$PKGREL" > /tmp/aur/PKGBUILD
+          chown builder /tmp/aur/PKGBUILD
+          cd /tmp/aur
+          runuser -u builder -- makepkg --printsrcinfo > .SRCINFO
+          cat PKGBUILD
+
+      # Builds the x86_64 package to test the PKGBUILD and checks that every other source exists.
+      - name: Test the package
+        working-directory: /tmp/aur
+        run: |
+          runuser -u builder -- makepkg --nodeps --noconfirm
+          grep -E '^\s*source(_[a-z0-9_]+)? = ' .SRCINFO | sed 's/^[^=]*= //; s/^[^:]*:://' |
+            while read -r url; do
+              echo "$url"
+              curl -fsSL -r 0-0 -o /dev/null "$url"
+            done
+
+      - name: Push to the AUR
+        env:
+          AUR_SSH_PRIVATE_KEY: ${{ secrets.AUR_SSH_PRIVATE_KEY }}
+        run: |
+          if [[ -z "$AUR_SSH_PRIVATE_KEY" ]]; then
+            echo "The secret AUR_SSH_PRIVATE_KEY is not set" >&2
+            exit 1
+          fi
+          key="$RUNNER_TEMP/aur_key"
+          known_hosts="$RUNNER_TEMP/aur_known_hosts"
+          (umask 077 && printf '%s\n' "$AUR_SSH_PRIVATE_KEY" > "$key")
+          # Fingerprint SHA256:RFzBCUItH9LZS0cKB5UE6ceAYhBD5C8GeOBip8Z11+4, listed on aur.archlinux.org
+          echo 'aur.archlinux.org ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEuBKrPzbawxA/k2g6NcyV5jmqwJ2s+zpgZGZ7tpLIcN' > "$known_hosts"
+          export GIT_SSH_COMMAND="ssh -i $key -o IdentitiesOnly=yes -o UserKnownHostsFile=$known_hosts -o StrictHostKeyChecking=yes"
+
+          git clone ssh://aur@aur.archlinux.org/inlay-bin.git "$RUNNER_TEMP/inlay-bin"
+          cp /tmp/aur/PKGBUILD /tmp/aur/.SRCINFO "$RUNNER_TEMP/inlay-bin/"
+          cd "$RUNNER_TEMP/inlay-bin"
+          git add PKGBUILD .SRCINFO
+          if git diff --cached --quiet; then
+            echo "The AUR package is already up to date"
+            exit 0
+          fi
+          git -c user.name='Simon Hoellein' -c user.email='simonhoellein@users.noreply.github.com' \
+            commit -m "Update to ${TAG#v}-$PKGREL"
+          git push origin HEAD:master
