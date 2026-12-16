@@ -26,7 +26,7 @@ Release and track credits from Discogs become lines such as "Produced by …", "
 
 ### Colours
 
-The app pulls a palette out of the cover and offers up to six schemes. Each one keeps text at a WCAG contrast of at least 4.5:1. Every colour field also offers the palette as quick picks.
+The app pulls a palette out of the cover and offers up to six schemes. Each one keeps text at a WCAG contrast of at least 4.5:1. Every colour field also offers the palette as quick picks. The eyedropper button next to a colour field picks a colour from anywhere on the screen; on Wayland the desktop's own colour picker opens for this.
 
 ### Fonts
 
