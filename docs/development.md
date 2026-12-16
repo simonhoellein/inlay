@@ -21,6 +21,7 @@ src/preload.cjs    Bridge between the editor window and the main process
 src/renderer/      Editor UI, cover renderer (render.js) and the print page
 src/shared/        Logic shared by both processes and the tests
 test/              Unit tests
+scripts/           Maintenance scripts, such as the icon render (npm run icon)
 ```
 
 The preview and the PDF use the same renderer (`src/renderer/lib/render.js`) and stylesheet (`cover.css`). `src/renderer/lib/printDoc.js` lays out the sheets for the Print tab preview, the PDF and direct printing. Chromium renders them in a hidden window and either writes the PDF or sends them to the printer, so the output matches the preview.

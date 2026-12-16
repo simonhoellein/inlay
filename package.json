@@ -17,7 +17,8 @@
     "test": "node --test \"test/*.test.js\"",
     "dist": "electron-builder --linux AppImage pacman deb rpm",
     "dist:appimage": "electron-builder --linux AppImage",
-    "dist:pacman": "electron-builder --linux pacman"
+    "dist:pacman": "electron-builder --linux pacman",
+    "icon": "electron scripts/render-icon.js"
   },
   "build": {
     "appId": "org.shoellein.Inlay",

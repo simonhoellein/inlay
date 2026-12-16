@@ -1,4 +1,9 @@
-# Inlay
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/logo-on-dark.svg">
+    <img alt="Inlay" src="docs/brand/logo-on-light.svg" height="72">
+  </picture>
+</h1>
 
 [![Latest release](https://img.shields.io/github/v/release/simonhoellein/inlay?sort=semver)](https://github.com/simonhoellein/inlay/releases/latest)
 [![Release date](https://img.shields.io/github/release-date/simonhoellein/inlay)](https://github.com/simonhoellein/inlay/releases/latest)
@@ -60,6 +65,7 @@ The Discogs search needs a free API token and the Spotify search needs a develop
 - [Installing and building](docs/install.md): packages, Linux and macOS builds, update check and the Linux taskbar icon
 - [Development](docs/development.md): tests and code layout
 - [Releasing](docs/releasing.md): how a new version gets published
+- [Visual guidelines](docs/visual-guidelines.md): logo, app icon, colours and type
 
 ## Credits
 

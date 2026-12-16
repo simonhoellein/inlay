@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 548 180" width="548" height="180"><svg x="0" y="10" width="160" height="160" viewBox="72 72 880 880"><defs><linearGradient id="icon-sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".10"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <linearGradient id="icon-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2d2d39"/><stop offset="1" stop-color="#121217"/></linearGradient>
+      <linearGradient id="icon-sleeve" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd463"/><stop offset="1" stop-color="#ff7f1f"/></linearGradient>
+      <radialGradient id="icon-disc" cx=".5" cy=".5" r=".5"><stop offset=".2" stop-color="#fafafc"/><stop offset="1" stop-color="#cfd0da"/></radialGradient>
+      <linearGradient id="icon-holo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8fd0" stop-opacity=".35"/><stop offset=".45" stop-color="#8fe3ff" stop-opacity=".30"/><stop offset=".8" stop-color="#fff09a" stop-opacity=".35"/></linearGradient>
+      <filter id="icon-shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="14" dy="10" stdDeviation="18" flood-color="#000" flood-opacity=".38"/></filter></defs>
+      <path d="M272 72H752C862.5 72 952 161.5 952 272V752C952 862.5 862.5 952 752 952H272C161.5 952 72 862.5 72 752V272C72 161.5 161.5 72 272 72Z" fill="url(#icon-bg)"/>
+      <g>
+        <circle cx="654" cy="512" r="232" fill="url(#icon-disc)"/>
+        <circle cx="654" cy="512" r="232" fill="url(#icon-holo)"/>
+        <circle cx="654" cy="512" r="184" fill="none" stroke="#000" stroke-opacity=".07" stroke-width="4"/>
+        <circle cx="654" cy="512" r="134" fill="none" stroke="#000" stroke-opacity=".07" stroke-width="4"/>
+        <circle cx="654" cy="512" r="74" fill="#e4e5ec"/>
+        <circle cx="654" cy="512" r="32" fill="#17171d"/>
+      </g>
+      <g filter="url(#icon-shadow)">
+        <rect x="141" y="282" width="460" height="460" rx="44" fill="url(#icon-sleeve)"/>
+      </g>
+      <rect x="211" y="618" width="200" height="26" rx="13" fill="#1a1206" fill-opacity=".82"/>
+      <rect x="211" y="666" width="128" height="26" rx="13" fill="#1a1206" fill-opacity=".45"/><path d="M272 72H752C862.5 72 952 161.5 952 272V752C952 862.5 862.5 952 752 952H272C161.5 952 72 862.5 72 752V272C72 161.5 161.5 72 272 72Z" fill="url(#icon-sheen)"/></svg><path d="M225 136L207 136L207 62L225 62L225 136ZM216 53L216 53Q211 53 207 50Q204 46 204 41L204 41Q204 36 207 32Q211 29 216 29L216 29Q221 29 225 32Q228 36 228 41L228 41Q228 46 225 50Q221 53 216 53ZM263 136L244 136L244 62L263 62L263 71L266 71Q268 67 272 64Q277 60 287 60L287 60Q296 60 303 64Q309 68 313 75Q316 82 316 92L316 92L316 136L298 136L298 93Q298 85 293 81Q289 76 282 76L282 76Q273 76 268 82Q263 88 263 98L263 98L263 136ZM354 136L335 136L335 31L354 31L354 136ZM396 138L396 138Q388 138 382 135Q375 133 372 127Q368 122 368 114L368 114Q368 107 372 101Q375 96 382 94Q388 91 397 91L397 91L417 91L417 87Q417 82 414 78Q411 75 403 75L403 75Q396 75 393 78Q389 81 388 86L388 86L371 81Q373 75 377 70Q381 65 387 62Q394 60 404 60L404 60Q418 60 427 67Q435 74 435 88L435 88L435 116Q435 120 440 120L440 120L446 120L446 136L433 136Q427 136 424 133Q420 131 420 126L420 126L420 126L417 126Q417 128 415 131Q413 134 408 136Q404 138 396 138ZM399 123L399 123Q407 123 412 118Q417 114 417 107L417 107L417 105L398 105Q393 105 390 107Q387 110 387 114L387 114Q387 118 390 120Q393 123 399 123ZM512 166L466 166L466 150L506 150Q510 150 510 145L510 145L510 126L508 126Q506 129 504 131Q501 134 497 136Q493 137 486 137L486 137Q477 137 471 133Q464 129 460 122Q457 115 457 106L457 106L457 62L476 62L476 105Q476 113 480 117Q484 121 492 121L492 121Q500 121 505 116Q510 110 510 99L510 99L510 62L529 62L529 149Q529 157 524 161Q520 166 512 166L512 166Z" fill="#f3f3f6"/></svg>
