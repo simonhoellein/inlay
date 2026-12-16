@@ -1,6 +1,9 @@
 # Builds the Linux packages. A pushed tag like v0.2.0 attaches them to a draft GitHub release
 # with generated notes, which you review and publish by hand. A manual run (Actions tab,
 # "Run workflow") only builds them and keeps them as artifacts.
+# The build job runs npm ci and the build with a read-only token, so dependency install
+# scripts never see a token that can write to the repository. Only the release job, which
+# runs no project code, gets write access.
 name: Release
 
 on:
@@ -9,15 +12,17 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  linux:
+  build:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
 
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
           node-version: 24
           cache: npm
@@ -42,7 +47,7 @@ jobs:
       - name: Checksums
         run: cd dist && sha256sum *.AppImage *.pacman *.deb *.rpm > SHA256SUMS.txt && cat SHA256SUMS.txt
 
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5.0.0
         with:
           name: inlay-linux
           path: |
@@ -51,12 +56,25 @@ jobs:
             dist/*.deb
             dist/*.rpm
             dist/SHA256SUMS.txt
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5.0.0
+        with:
+          name: inlay-linux
+          path: dist
 
       # A re-run replaces the files of the existing draft and keeps its edited notes.
       - name: Create the draft release
-        if: startsWith(github.ref, 'refs/tags/')
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
           files=(dist/*.AppImage dist/*.pacman dist/*.deb dist/*.rpm dist/SHA256SUMS.txt)
           if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
