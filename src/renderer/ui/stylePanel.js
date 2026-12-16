@@ -12,6 +12,10 @@ const SPINE_COLORS = [
   ['spineBg', 'Spine background'],
   ['spineText', 'Spine text'],
 ];
+const EYEDROPPER_ICON = '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" '
+  + 'stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+  + '<path d="M10.5 2.5a1.9 1.9 0 0 1 2.7 2.7L11.6 6.8l.7.7-1.1 1.1-3.8-3.8 1.1-1.1.7.7z"/>'
+  + '<path d="M7.9 6.1 3.2 10.8 2.5 13.5l2.7-.7 4.7-4.7"/></svg>';
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -38,6 +42,30 @@ export function initStylePanel(app) {
   const fontFile = document.getElementById('fontFile');
   let systemFonts = [];
 
+  // The eyedropper inside the native color popup loses its result on Wayland:
+  // the system picker takes focus, the popup closes and Electron drops the
+  // color. Calling the EyeDropper API directly uses the same system picker
+  // without the popup in between.
+  const canPickFromScreen = 'EyeDropper' in window;
+  function screenPickerButton(key, label) {
+    const button = el('button', 'pick-screen');
+    button.type = 'button';
+    button.title = `Pick the ${label.toLowerCase()} color from the screen`;
+    button.setAttribute('aria-label', button.title);
+    button.innerHTML = EYEDROPPER_ICON;
+    button.addEventListener('click', async () => {
+      try {
+        const { sRGBHex } = await new EyeDropper().open();
+        store.update((d) => {
+          d.colors[key] = sRGBHex;
+        });
+      } catch (err) {
+        if (err.name !== 'AbortError') app.toast(`Could not pick a color from the screen: ${err.message}`, 'error');
+      }
+    });
+    return button;
+  }
+
   const rows = new Map();
   function buildRows(container, list) {
     for (const [key, label] of list) {
@@ -54,7 +82,9 @@ export function initStylePanel(app) {
           d.colors[key] = chip.dataset.color;
         });
       });
-      row.append(el('span', '', label), input, chips);
+      row.append(el('span', '', label), input);
+      if (canPickFromScreen) row.append(screenPickerButton(key, label));
+      row.append(chips);
       container.append(row);
       rows.set(key, { row, input, chips });
     }

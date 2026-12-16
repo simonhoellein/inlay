@@ -1243,6 +1243,10 @@ details.disclosure > summary:hover {
   font-size: var(--ui-text-sm);
 }
 
+.color-row:has(.pick-screen) {
+  grid-template-columns: 96px 34px 26px 1fr;
+}
+
 .color-row input[type='color'] {
   width: 30px;
   height: 30px;
@@ -1260,6 +1264,20 @@ details.disclosure > summary:hover {
 .color-row input[type='color']::-webkit-color-swatch {
   border: 0;
   border-radius: 4px;
+}
+
+.color-row .pick-screen {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 5px;
+  color: var(--ui-muted);
+}
+
+.color-row .pick-screen:hover:not(:disabled) {
+  color: var(--ui-text);
 }
 
 .chips {
