@@ -232,8 +232,6 @@ function createWindow() {
       nodeIntegration: false,
     },
   });
-  mainWindow.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
-  mainWindow.webContents.on('will-navigate', (event) => event.preventDefault());
   mainWindow.on('closed', () => {
     mainWindow = null;
   });
@@ -271,6 +269,14 @@ async function runCliExport(projectPaths) {
   console.log(`Wrote ${result.path} (${result.pages} page${result.pages === 1 ? '' : 's'})`);
   for (const w of result.warnings) console.warn(`Warning: ${w}`);
 }
+
+// Every window, including the hidden print windows that render project files, stays on
+// the page it was loaded with: no navigation in any frame, no new windows, no webviews.
+app.on('web-contents-created', (_event, contents) => {
+  contents.setWindowOpenHandler(() => ({ action: 'deny' }));
+  contents.on('will-frame-navigate', (event) => event.preventDefault());
+  contents.on('will-attach-webview', (event) => event.preventDefault());
+});
 
 app.whenReady().then(async () => {
   const exportPaths = cliArgs('--export');
