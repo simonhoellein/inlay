@@ -222,7 +222,7 @@ function createWindow() {
     height: 940,
     minWidth: 1100,
     minHeight: 680,
-    backgroundColor: '#16161a',
+    backgroundColor: '#131317',
     title: 'Inlay',
     icon: ICON,
     webPreferences: {
