@@ -208,13 +208,17 @@ function showPanel(name) {
   ui.panel = name;
   document.body.dataset.panel = name;
   for (const b of $('sideTabs').querySelectorAll('button')) {
-    b.classList.toggle('active', b.dataset.panel === name);
-    b.setAttribute('aria-selected', String(b.dataset.panel === name));
+    const active = b.dataset.panel === name;
+    b.classList.toggle('active', active);
+    b.setAttribute('aria-selected', String(active));
+    // Only the active step is in the tab order; the arrow keys move between steps.
+    b.tabIndex = active ? 0 : -1;
   }
   for (const p of $('panels').querySelectorAll('.side-panel')) p.classList.toggle('active', p.dataset.panel === name);
   if (name === 'export') exportPanel.onShow();
   listeners.panel.forEach((fn) => fn(name));
   if (modeChanged) scheduleRender();
+  scheduleAutosave();
 }
 
 function showTemplate(kind) {
@@ -231,10 +235,18 @@ function showTemplate(kind) {
 
 $('sideTabs').addEventListener('click', (e) => {
   const b = e.target.closest('button[data-panel]');
-  if (b) {
-    showPanel(b.dataset.panel);
-    scheduleAutosave();
-  }
+  if (b) showPanel(b.dataset.panel);
+});
+$('sideTabs').addEventListener('keydown', (e) => {
+  const tabs = [...$('sideTabs').querySelectorAll('button[data-panel]')];
+  const index = tabs.indexOf(document.activeElement);
+  if (index < 0) return;
+  const next = { ArrowDown: index + 1, ArrowUp: index - 1, Home: 0, End: tabs.length - 1 }[e.key];
+  if (next === undefined) return;
+  e.preventDefault();
+  const tab = tabs[(next + tabs.length) % tabs.length];
+  showPanel(tab.dataset.panel);
+  tab.focus();
 });
 $('templateTabs').addEventListener('click', (e) => {
   const b = e.target.closest('button[data-template]');
@@ -513,7 +525,6 @@ function newProject() {
 function printFromToolbar() {
   if (ui.panel !== 'export') {
     showPanel('export');
-    scheduleAutosave();
     return;
   }
   exportPanel.print();
@@ -779,7 +790,6 @@ document.addEventListener('keydown', (e) => {
   if (step && (e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && panelOrder[step[1] - 1]) {
     e.preventDefault();
     showPanel(panelOrder[step[1] - 1]);
-    scheduleAutosave();
   }
 });
 

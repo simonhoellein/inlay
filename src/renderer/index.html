@@ -53,20 +53,20 @@
 
   <div class="main">
     <nav class="rail" id="sideTabs" aria-label="Editing steps" role="tablist" aria-orientation="vertical">
-      <button type="button" role="tab" data-panel="import" title="Import (Ctrl+1)"><svg class="ico"><use href="#i-search"/></svg><span>Import</span></button>
-      <button type="button" role="tab" data-panel="text" title="Text (Ctrl+2)"><svg class="ico"><use href="#i-text"/></svg><span>Text</span></button>
-      <button type="button" role="tab" data-panel="tracks" title="Tracks (Ctrl+3)"><svg class="ico"><use href="#i-tracks"/></svg><span>Tracks</span></button>
-      <button type="button" role="tab" data-panel="style" title="Style (Ctrl+4)"><svg class="ico"><use href="#i-style"/></svg><span>Style</span></button>
-      <button type="button" role="tab" data-panel="images" title="Images (Ctrl+5)"><svg class="ico"><use href="#i-image"/></svg><span>Images</span></button>
-      <button type="button" role="tab" data-panel="layout" title="Layout (Ctrl+6)"><svg class="ico"><use href="#i-layout"/></svg><span>Layout</span></button>
+      <button type="button" role="tab" id="tab-import" aria-controls="panel-import" data-panel="import" title="Import (Ctrl+1)"><svg class="ico"><use href="#i-search"/></svg><span>Import</span></button>
+      <button type="button" role="tab" id="tab-text" aria-controls="panel-text" data-panel="text" title="Text (Ctrl+2)"><svg class="ico"><use href="#i-text"/></svg><span>Text</span></button>
+      <button type="button" role="tab" id="tab-tracks" aria-controls="panel-tracks" data-panel="tracks" title="Tracks (Ctrl+3)"><svg class="ico"><use href="#i-tracks"/></svg><span>Tracks</span></button>
+      <button type="button" role="tab" id="tab-style" aria-controls="panel-style" data-panel="style" title="Style (Ctrl+4)"><svg class="ico"><use href="#i-style"/></svg><span>Style</span></button>
+      <button type="button" role="tab" id="tab-images" aria-controls="panel-images" data-panel="images" title="Images (Ctrl+5)"><svg class="ico"><use href="#i-image"/></svg><span>Images</span></button>
+      <button type="button" role="tab" id="tab-layout" aria-controls="panel-layout" data-panel="layout" title="Layout (Ctrl+6)"><svg class="ico"><use href="#i-layout"/></svg><span>Layout</span></button>
       <span class="rail-sep"></span>
-      <button type="button" role="tab" data-panel="export" title="Print (Ctrl+7)"><svg class="ico"><use href="#i-print"/></svg><span>Print</span></button>
+      <button type="button" role="tab" id="tab-export" aria-controls="panel-export" data-panel="export" title="Print (Ctrl+7)"><svg class="ico"><use href="#i-print"/></svg><span>Print</span></button>
     </nav>
 
     <aside class="sidebar">
       <div class="panels" id="panels">
         <!-- Import -->
-        <section class="side-panel" data-panel="import" role="tabpanel">
+        <section class="side-panel" id="panel-import" data-panel="import" role="tabpanel" aria-labelledby="tab-import">
           <header class="panel-head"><h2>Import</h2><p>Find the album online, or start from your own files.</p></header>
           <form id="searchForm" class="stack">
             <div class="segmented" id="sourcePicker" aria-label="Album source">
@@ -101,7 +101,7 @@
         </section>
 
         <!-- Text -->
-        <section class="side-panel" data-panel="text" role="tabpanel">
+        <section class="side-panel" id="panel-text" data-panel="text" role="tabpanel" aria-labelledby="tab-text">
           <header class="panel-head"><h2>Text</h2></header>
           <h3>Release</h3>
           <label>Artist <input data-bind="meta.artist" autocomplete="off"></label>
@@ -129,7 +129,7 @@
         </section>
 
         <!-- Tracks -->
-        <section class="side-panel" data-panel="tracks" role="tabpanel">
+        <section class="side-panel" id="panel-tracks" data-panel="tracks" role="tabpanel" aria-labelledby="tab-tracks">
           <header class="panel-head"><h2>Tracks</h2><p class="track-summary" id="trackSummary"></p></header>
           <div class="btn-row toolbar">
             <button type="button" id="btnAddTrack" class="small"><svg class="ico"><use href="#i-plus"/></svg>Track</button>
@@ -170,7 +170,7 @@
         </section>
 
         <!-- Style -->
-        <section class="side-panel" data-panel="style" role="tabpanel">
+        <section class="side-panel" id="panel-style" data-panel="style" role="tabpanel" aria-labelledby="tab-style">
           <header class="panel-head"><h2>Style</h2></header>
           <details class="section" data-section="style-schemes" open>
             <summary>Colors from the artwork</summary>
@@ -255,7 +255,7 @@
         </section>
 
         <!-- Images -->
-        <section class="side-panel" data-panel="images" role="tabpanel">
+        <section class="side-panel" id="panel-images" data-panel="images" role="tabpanel" aria-labelledby="tab-images">
           <header class="panel-head"><h2>Images</h2><p>Images for the whole album. To give a single cover its own image, use Layout.</p></header>
           <h3>Album cover</h3>
           <div class="image-card">
@@ -281,7 +281,7 @@
         </section>
 
         <!-- Layout: settings of the cover shown in the preview -->
-        <section class="side-panel" data-panel="layout" role="tabpanel">
+        <section class="side-panel" id="panel-layout" data-panel="layout" role="tabpanel" aria-labelledby="tab-layout">
           <header class="panel-head"><h2>Layout <span class="badge" data-cover-name></span></h2><p>Click any text, image or barcode in the preview to move, resize or turn it.</p></header>
 
           <div data-only-template="insert">
@@ -497,7 +497,7 @@
         </section>
 
         <!-- Print -->
-        <section class="side-panel" data-panel="export" role="tabpanel">
+        <section class="side-panel" id="panel-export" data-panel="export" role="tabpanel" aria-labelledby="tab-export">
           <header class="panel-head"><h2>Print</h2><p>The preview shows the actual sheets.</p></header>
           <h3>On this print</h3>
           <div class="job-list" id="jobList"></div>
