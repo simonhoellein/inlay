@@ -14,6 +14,14 @@ Inlay is a desktop app for printable CD inserts, CD tray cards, cassette J-cards
 
 Everything except the album search works offline.
 
+![The Inlay editor with a CD insert, colour schemes taken from the cover art and the editing steps on the left](docs/screenshots/style.webp)
+
+| Move, resize and turn any item on a cover | Print at real size with crop and fold marks |
+| --- | --- |
+| ![The Layout step with the tracklist of a tray card selected](docs/screenshots/layout.webp) | ![The Print step with the insert, the tray card and a CD label on their sheets](docs/screenshots/print.webp) |
+
+The album and its artwork in the screenshots are made up.
+
 ## Features
 
 - CD projects print the insert, the tray card and a round disc label. Tape projects print the J-card.
@@ -48,7 +56,7 @@ npm start
 
 ## Quick start
 
-1. Choose CD or tape in the top bar.
+1. Choose CD or tape above the preview.
 2. In the Import tab, search for "Artist - Album" or paste a Discogs, Apple Music, Spotify or MusicBrainz link.
 3. In the Style tab, click a colour scheme.
 4. Drag items in the preview to move them. The Layout tab sets the arrangement and the case size.

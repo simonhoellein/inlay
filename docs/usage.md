@@ -2,21 +2,23 @@
 
 ## Workflow
 
-1. **CD or tape.** Pick the format in the top bar. The cover tabs next to it change with it.
+The rail on the left lists the steps in order, and Ctrl+1 to Ctrl+7 open them. A new, empty project shows start buttons in the preview, and a few messages carry a button for the next step, such as **Choose colors** after an import.
+
+1. **CD or tape.** Pick the format in the bar above the preview. The cover tabs next to it change with it.
 2. **Import.** Pick a source, search "Artist - Album" or paste a link such as `https://www.discogs.com/release/1460518` or `https://music.apple.com/us/album/the-slip/1862007907`, then choose what to apply. You can also drop an image on the preview or paste one with Ctrl+V.
 3. **Text and tracks.** Fix titles, durations and sides, or open **Edit as text…** to paste a tracklist. That editor accepts `1. Title (3:29)`, `A1 Title 3:29` or `Title<TAB>3:29`. A line `Side B` or `---` starts side B and `# Disc 2` adds a heading. CD projects hide the side buttons and warn when the tracks run past 80 minutes.
 4. **Style.** Click a colour scheme, then adjust colours, fonts and text sizes.
 5. **Images.** Load the album cover and a label logo. A transparent PNG/SVG logo can be drawn in the text colour.
 6. **Layout.** The Layout tab shows the settings of the cover in the preview: its arrangement, spines, own image and case size. Click items in the preview to move, resize or turn them. **Put everything back** under "Moved items" undoes all moves on that cover.
-7. **Print.** The Print tab shows the actual sheets. Choose the cover types and copies, add other saved projects, then export a PDF or print directly. A project only prints the covers of its own format. See [Printing](printing.md).
+7. **Print.** The Print tab shows the actual sheets. **Print** in the top bar opens it too. Choose the cover types and copies, add other saved projects, then use **Export PDF…** or **Print…** at the bottom of the panel. A project only prints the covers of its own format. See [Printing](printing.md).
 
 ## Features
 
 ### Projects and formats
 
-The switch in the top bar sets what a project is for. A CD project shows and prints the insert, the tray card and the disc label. A tape project shows and prints the J-card. Switching keeps the text, tracks and artwork, so you can turn a CD design into a tape one.
+The CD/Tape switch above the preview sets what a project is for. A CD project shows and prints the insert, the tray card and the disc label. A tape project shows and prints the J-card. Switching keeps the text, tracks and artwork, so you can turn a CD design into a tape one.
 
-Projects are `.cover.json` files with the artwork and fonts embedded. The app autosaves the current state and restores it on the next start. Undo and redo cover the whole project.
+Projects are `.cover.json` files with the artwork and fonts embedded. The app autosaves the current state and restores it on the next start. The top bar shows the project name and whether it has unsaved edits. Undo and redo cover the whole project.
 
 ### Album import
 

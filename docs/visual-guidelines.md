@@ -61,29 +61,44 @@ The hole stays fully visible next to the sleeve. The 72 px transparent margin ke
 
 ### Interface
 
-The app UI is dark only. Its tokens live at the top of `src/renderer/styles.css`:
+The app UI is dark only. Its tokens live at the top of `src/renderer/styles.css` in three layers: primitives hold the raw values (`--gray-900`, `--amber-400`), semantic tokens say what a value is for (`--ui-panel`, `--ui-accent`), and component tokens size single controls (`--control-h`, `--sidebar-w`). Rules use semantic and component tokens only, so a colour changes in one place.
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `--ui-bg` | `#141418` | window background |
-| `--ui-panel` | `#1d1d23` | top bar, sidebar |
-| `--ui-panel-2` | `#26262e` | inputs, raised controls |
-| `--ui-border` | `#33333d` | borders and dividers |
-| `--ui-text` | `#e9e9ee` | text |
-| `--ui-muted` | `#9a9aa8` | hints and secondary text |
-| `--ui-accent` | `#ffb938` | accent |
+| `--ui-canvas` | `#0e0e12` | preview area behind the covers |
+| `--ui-bg` | `#131317` | window background, bar above the preview |
+| `--ui-panel` | `#18181d` | top bar, step rail, side panel, dialogs |
+| `--ui-panel-2` | `#1f1f25` | buttons, cards, list rows |
+| `--ui-hover` | `#27272e` | hover and the selected segment |
+| `--ui-input` | `#111115` | inputs and segmented controls |
+| `--ui-border` | `#2e2e36` | borders of controls and cards |
+| `--ui-border-subtle` | white at 6 % | dividers between areas and sections |
+| `--ui-text` | `#ececf1` | text |
+| `--ui-muted` | `#a1a1ae` | labels, hints and secondary text |
+| `--ui-accent` | `#ffb938` | primary buttons, the active step, focus |
+| `--ui-accent-soft` | amber at 14 % | background of active and highlighted items |
 | `--ui-accent-text` | `#1a1206` | text on the accent |
-| `--ui-danger` | `#ff6b6b` | errors and destructive actions |
-| `--ui-radius` | `7px` | corner radius of controls |
+| `--ui-danger` | `#ff7676` | errors and destructive actions |
+| `--ui-success` | `#6fd08c` | saved state, success messages |
+| `--ui-warning` | `#ffcf70` | fitting warnings under the preview |
+| `--ui-radius` | `8px` | corner radius of controls; `-sm` 6, `-lg` 12 and `-xl` 16 px for chips, cards and dialogs |
 
-All text pairs meet WCAG AA (4.5:1). Text on the window background is 15.2:1, muted text on a panel 6.0:1, amber on a panel 9.8:1 and ink on amber 10.8:1. Check new pairs against the same limit.
+All text pairs meet WCAG AA (4.5:1). Text on the panel is 15.0:1, muted text on a button 6.4:1, amber on the panel 10.3:1, danger on a button 6.3:1 and ink on amber 10.8:1. Check new pairs against the same limit.
+
+## Interface layout
+
+- The top bar holds the logo, the project name with its save state, the file actions as icon buttons and one primary **Print** button. Icon-only buttons need a `title` and an `aria-label`.
+- The rail on the left lists the editing steps in workflow order, with Print after a divider. The side panel next to it shows one step at a time.
+- Controls that change the preview sit next to it: the CD/Tape switch and the cover tabs above it, zoom and guides at the bottom right, and the item bar at the top while an item is selected.
+- Amber marks the one main action of an area. Everything else uses neutral buttons, so the main action stays easy to find.
+- Long panels group their settings into collapsible sections that remember whether they were open.
 
 ## Typography
 
 | Role | Font |
 | --- | --- |
 | Wordmark | Space Grotesk Bold (700), lowercase |
-| Interface | Inter, 13 px with 1.4 line height, weights 400 and 700 |
+| Interface | Inter, 13 px with 1.45 line height, weights 400, 500, 600 and 700 |
 | Tracklist text editor | Space Mono, 12 px |
 
 All three fonts ship with the app through Fontsource under the SIL Open Font License, so the interface looks the same offline and on every system.

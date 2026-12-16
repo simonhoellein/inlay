@@ -60,7 +60,7 @@ export function initImagesPanel(app) {
     store.update((d) => {
       d.palette = palette;
     });
-    app.toast('Colors extracted. Pick a scheme in the Style tab.');
+    app.toast('Colors extracted', 'success', { label: 'Pick a scheme', run: () => app.showPanel('style') });
   });
 
   document.getElementById('btnLoadLogo').addEventListener('click', () => logoFile.click());
