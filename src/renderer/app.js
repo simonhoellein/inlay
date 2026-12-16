@@ -789,7 +789,12 @@ document.addEventListener('keydown', (e) => {
   const step = /^Digit([1-9])$/.exec(e.code);
   if (step && (e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && panelOrder[step[1] - 1]) {
     e.preventDefault();
-    showPanel(panelOrder[step[1] - 1]);
+    const name = panelOrder[step[1] - 1];
+    const changed = name !== ui.panel;
+    showPanel(name);
+    // Keep focus on the selected step, so the arrow keys continue from there. Typing in a
+    // field of the step that is already open stays undisturbed.
+    if (changed || $('sideTabs').contains(document.activeElement)) $(`tab-${name}`).focus();
   }
 });
 
