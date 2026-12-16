@@ -48,7 +48,7 @@ npm start
 
 ## Quick start
 
-1. Choose CD or tape in the top bar.
+1. Choose CD or tape above the preview.
 2. In the Import tab, search for "Artist - Album" or paste a Discogs, Apple Music, Spotify or MusicBrainz link.
 3. In the Style tab, click a colour scheme.
 4. Drag items in the preview to move them. The Layout tab sets the arrangement and the case size.

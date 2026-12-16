@@ -10,80 +10,99 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-text" viewBox="0 0 24 24"><path d="M5 7V5h14v2M12 5v14M9 19h6"/></symbol>
+    <symbol id="i-tracks" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h7M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></symbol>
+    <symbol id="i-style" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1 0 1.7-.8 1.7-1.7 0-.5-.2-.9-.5-1.2a1.7 1.7 0 0 1 1.3-2.9h2a4.5 4.5 0 0 0 4.5-4.5C21 6.9 17 3.5 12 3.5Z"/><path d="M7.5 11.5h.01M10 7.5h.01M14.5 7.5h.01M17 11h.01"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m20.5 15.5-4.5-4.5-9.5 8.5"/></symbol>
+    <symbol id="i-layout" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><path d="M3.5 9.5h17M9.5 9.5v11"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3.5h10V9"/><rect x="3.5" y="9" width="17" height="8" rx="2"/><path d="M7 14h10v6.5H7z"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+    <symbol id="i-redo" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></symbol>
+    <symbol id="i-new" viewBox="0 0 24 24"><path d="M14 3.5H7A2 2 0 0 0 5 5.5v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5z"/><path d="M14 3.5v5h5M12 11.5v6M9 14.5h6"/></symbol>
+    <symbol id="i-open" viewBox="0 0 24 24"><path d="M3.5 7a2 2 0 0 1 2-2h3.8l2 2.2h7.2a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M5.5 3.5h10.3l4.7 4.7v10.3a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2Z"/><path d="M7.5 3.5v4.5h7M7.5 20.5v-6h9v6"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 6.5h9M17 6.5h3M4 12h3M11 12h9M4 17.5h11M19 17.5h1"/><circle cx="15" cy="6.5" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17.5" r="2"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-disc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.5"/></symbol>
+    <symbol id="i-tape" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2"/><circle cx="8.5" cy="11" r="1.8"/><circle cx="15.5" cy="11" r="1.8"/><path d="M7 18.5 8.5 15.5h7l1.5 3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-ccw" viewBox="0 0 24 24"><path d="M4 4.5v5h5"/><path d="M4.6 14.5a8 8 0 1 0 1.9-8.3L4 9.5"/></symbol>
+    <symbol id="i-cw" viewBox="0 0 24 24"><path d="M20 4.5v5h-5"/><path d="M19.4 14.5a8 8 0 1 1-1.9-8.3L20 9.5"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></symbol>
+  </svg>
+
   <header class="topbar">
     <div class="brand"><img class="brand-mark" src="../assets/mark.svg" alt="">inlay</div>
-    <div class="medium">
-      <div class="format-switch" id="formatSwitch" title="What this project is for">
-        <button type="button" data-set-format="cd">CD</button>
-        <button type="button" data-set-format="tape">Tape</button>
-      </div>
-      <nav class="template-tabs" id="templateTabs">
-        <button type="button" data-template="insert" data-for-format="cd">Insert</button>
-        <button type="button" data-template="tray" data-for-format="cd">Tray Card</button>
-        <button type="button" data-template="label" data-for-format="cd">Disc Label</button>
-        <button type="button" data-template="jcard" data-for-format="tape">J-Card</button>
-      </nav>
-    </div>
+    <div class="project-name" id="projectName" aria-live="polite"></div>
     <div class="top-actions">
-      <button type="button" id="btnUndo" class="icon" title="Undo (Ctrl+Z)">↶</button>
-      <button type="button" id="btnRedo" class="icon" title="Redo (Ctrl+Shift+Z)">↷</button>
+      <button type="button" id="btnUndo" class="icon ghost" title="Undo (Ctrl+Z)" aria-label="Undo"><svg class="ico"><use href="#i-undo"/></svg></button>
+      <button type="button" id="btnRedo" class="icon ghost" title="Redo (Ctrl+Shift+Z)" aria-label="Redo"><svg class="ico"><use href="#i-redo"/></svg></button>
       <span class="sep"></span>
-      <button type="button" id="btnNew">New</button>
-      <button type="button" id="btnOpen">Open…</button>
-      <button type="button" id="btnSave">Save</button>
-      <button type="button" id="btnExport">Export PDF</button>
-      <button type="button" id="btnPrint" class="primary">Print</button>
-      <button type="button" id="btnSettings" class="icon" title="Settings">⚙</button>
+      <button type="button" id="btnNew" class="icon ghost" title="New project (Ctrl+N)" aria-label="New project"><svg class="ico"><use href="#i-new"/></svg></button>
+      <button type="button" id="btnOpen" class="icon ghost" title="Open a project (Ctrl+O)" aria-label="Open a project"><svg class="ico"><use href="#i-open"/></svg></button>
+      <button type="button" id="btnSave" class="icon ghost" title="Save (Ctrl+S)" aria-label="Save"><svg class="ico"><use href="#i-save"/></svg></button>
+      <button type="button" id="btnSettings" class="icon ghost" title="Settings" aria-label="Settings"><svg class="ico"><use href="#i-settings"/></svg></button>
+      <span class="sep"></span>
+      <button type="button" id="btnPrint" class="primary" title="Print or export a PDF (Ctrl+P)"><svg class="ico"><use href="#i-print"/></svg>Print</button>
     </div>
   </header>
 
   <div class="main">
-    <aside class="sidebar">
-      <nav class="side-tabs" id="sideTabs">
-        <button type="button" data-panel="import">Import</button>
-        <button type="button" data-panel="text">Text</button>
-        <button type="button" data-panel="tracks">Tracks</button>
-        <button type="button" data-panel="style">Style</button>
-        <button type="button" data-panel="images">Images</button>
-        <button type="button" data-panel="layout">Layout</button>
-        <button type="button" data-panel="export">Print</button>
-      </nav>
+    <nav class="rail" id="sideTabs" aria-label="Editing steps" role="tablist" aria-orientation="vertical">
+      <button type="button" role="tab" data-panel="import" title="Import (Ctrl+1)"><svg class="ico"><use href="#i-search"/></svg><span>Import</span></button>
+      <button type="button" role="tab" data-panel="text" title="Text (Ctrl+2)"><svg class="ico"><use href="#i-text"/></svg><span>Text</span></button>
+      <button type="button" role="tab" data-panel="tracks" title="Tracks (Ctrl+3)"><svg class="ico"><use href="#i-tracks"/></svg><span>Tracks</span></button>
+      <button type="button" role="tab" data-panel="style" title="Style (Ctrl+4)"><svg class="ico"><use href="#i-style"/></svg><span>Style</span></button>
+      <button type="button" role="tab" data-panel="images" title="Images (Ctrl+5)"><svg class="ico"><use href="#i-image"/></svg><span>Images</span></button>
+      <button type="button" role="tab" data-panel="layout" title="Layout (Ctrl+6)"><svg class="ico"><use href="#i-layout"/></svg><span>Layout</span></button>
+      <span class="rail-sep"></span>
+      <button type="button" role="tab" data-panel="export" title="Print (Ctrl+7)"><svg class="ico"><use href="#i-print"/></svg><span>Print</span></button>
+    </nav>
 
+    <aside class="sidebar">
       <div class="panels" id="panels">
         <!-- Import -->
-        <section class="side-panel" data-panel="import">
-          <h3>Search online</h3>
+        <section class="side-panel" data-panel="import" role="tabpanel">
+          <header class="panel-head"><h2>Import</h2><p>Find the album online, or start from your own files.</p></header>
           <form id="searchForm" class="stack">
-            <div class="segmented" id="sourcePicker">
+            <div class="segmented" id="sourcePicker" aria-label="Album source">
               <button type="button" data-source="discogs">Discogs</button>
               <button type="button" data-source="itunes">Apple Music</button>
               <button type="button" data-source="spotify">Spotify</button>
               <button type="button" data-source="musicbrainz">MusicBrainz</button>
             </div>
             <div class="search-row">
-              <input id="searchQuery" type="search" placeholder="Artist - Album, or paste a release URL" autocomplete="off">
+              <div class="input-icon">
+                <svg class="ico"><use href="#i-search"/></svg>
+                <input id="searchQuery" type="search" placeholder="Artist - Album or release link" autocomplete="off" aria-label="Search">
+              </div>
               <button type="submit" class="primary">Search</button>
             </div>
           </form>
-          <p class="hint">Use "Artist - Album" for precise results. Links to Discogs, Apple Music, Spotify and MusicBrainz releases load directly.</p>
+          <p class="hint">Links to Discogs, Apple Music, Spotify and MusicBrainz releases load directly.</p>
           <div id="tokenNotice" class="notice" hidden>
             <span id="tokenNoticeText"></span>
             <button type="button" class="link" data-open-settings>Open Settings…</button>
           </div>
           <div id="releaseDetail" class="release-detail" hidden></div>
-          <div id="searchStatus" class="hint"></div>
+          <div id="searchStatus" class="hint" aria-live="polite"></div>
           <div id="searchResults" class="results"></div>
 
-          <h3>Shortcuts</h3>
-          <div class="btn-col">
-            <button type="button" data-action="find-discogs">Find production info on Discogs</button>
-            <button type="button" data-action="load-art">Load cover image from disk…</button>
-            <button type="button" data-action="paste-tracks">Type or paste a tracklist…</button>
+          <h3>Or start without a search</h3>
+          <div class="action-list">
+            <button type="button" data-action="load-art"><svg class="ico"><use href="#i-image"/></svg><span><strong>Load a cover image</strong><small>Or drop or paste it into the preview</small></span></button>
+            <button type="button" data-action="paste-tracks"><svg class="ico"><use href="#i-tracks"/></svg><span><strong>Type or paste a tracklist</strong><small>One track per line, durations are recognized</small></span></button>
+            <button type="button" data-action="find-discogs"><svg class="ico"><use href="#i-disc"/></svg><span><strong>Find production info on Discogs</strong><small>Adds credits, label and catalog number</small></span></button>
           </div>
         </section>
 
         <!-- Text -->
-        <section class="side-panel" data-panel="text">
+        <section class="side-panel" data-panel="text" role="tabpanel">
+          <header class="panel-head"><h2>Text</h2></header>
           <h3>Release</h3>
           <label>Artist <input data-bind="meta.artist" autocomplete="off"></label>
           <label>Album <input data-bind="meta.album" autocomplete="off"></label>
@@ -96,27 +115,32 @@
             <label>Barcode (EAN/UPC) <input data-bind="meta.barcode" autocomplete="off" inputmode="numeric"><small id="barcodeState" class="field-state"></small></label>
           </div>
           <label>Spine text <input data-bind="meta.spineText" placeholder="Artist • Album (default)" autocomplete="off"></label>
-          <h3>Production info &amp; credits</h3>
+          <div class="section-head">
+            <h3>Production info &amp; credits</h3>
+            <div class="btn-group">
+              <button type="button" id="btnInsertSymbols" class="small" title="Insert ℗ symbol">℗</button>
+              <button type="button" id="btnInsertCopy" class="small" title="Insert © symbol">©</button>
+            </div>
+          </div>
           <textarea data-bind="meta.production" rows="10" placeholder="Produced by …&#10;Mixed by …&#10;℗ 2019 Label"></textarea>
           <div class="btn-row">
-            <button type="button" data-action="find-discogs">Fill from Discogs…</button>
-            <button type="button" id="btnInsertSymbols" title="Insert ℗ symbol">℗</button>
-            <button type="button" id="btnInsertCopy" title="Insert © symbol">©</button>
+            <button type="button" data-action="find-discogs"><svg class="ico"><use href="#i-disc"/></svg>Fill from Discogs…</button>
           </div>
         </section>
 
         <!-- Tracks -->
-        <section class="side-panel" data-panel="tracks">
-          <div class="track-summary" id="trackSummary"></div>
+        <section class="side-panel" data-panel="tracks" role="tabpanel">
+          <header class="panel-head"><h2>Tracks</h2><p class="track-summary" id="trackSummary"></p></header>
+          <div class="btn-row toolbar">
+            <button type="button" id="btnAddTrack" class="small"><svg class="ico"><use href="#i-plus"/></svg>Track</button>
+            <button type="button" id="btnAddHeading" class="small"><svg class="ico"><use href="#i-plus"/></svg>Heading</button>
+            <button type="button" data-action="paste-tracks" class="small"><svg class="ico"><use href="#i-edit"/></svg>Edit as text…</button>
+          </div>
           <div class="track-table" id="trackTable"></div>
           <div class="btn-row">
-            <button type="button" id="btnAddTrack">+ Track</button>
-            <button type="button" id="btnAddHeading">+ Heading</button>
-            <button type="button" data-action="paste-tracks">Edit as text…</button>
-          </div>
-          <div class="btn-row">
-            <button type="button" id="btnSplitSides" data-for-format="tape">Balance sides A/B</button>
-            <button type="button" id="btnClearTracks" class="danger">Clear all</button>
+            <button type="button" id="btnSplitSides" class="small" data-for-format="tape">Balance sides A/B</button>
+            <span class="spacer"></span>
+            <button type="button" id="btnClearTracks" class="small ghost danger">Clear all</button>
           </div>
           <h3>Display</h3>
           <div class="grid2">
@@ -146,89 +170,100 @@
         </section>
 
         <!-- Style -->
-        <section class="side-panel" data-panel="style">
-          <h3>Colors from the artwork</h3>
-          <div id="paletteView" class="palette"></div>
-          <div id="schemeList" class="schemes"></div>
-          <p class="hint" id="paletteHint">Load cover art to get color schemes based on it.</p>
+        <section class="side-panel" data-panel="style" role="tabpanel">
+          <header class="panel-head"><h2>Style</h2></header>
+          <details class="section" data-section="style-schemes" open>
+            <summary>Colors from the artwork</summary>
+            <div id="paletteView" class="palette"></div>
+            <div id="schemeList" class="schemes"></div>
+            <p class="hint" id="paletteHint">Load cover art to get color schemes based on it.</p>
+          </details>
 
-          <h3>Colors</h3>
-          <div class="color-rows" id="colorRows"></div>
-          <label class="check"><input type="checkbox" data-bind="colors.spineMatch"> Spines use the main colors</label>
-          <div class="color-rows" id="spineColorRows" data-show-if="colors.spineMatch=false"></div>
+          <details class="section" data-section="style-colors" open>
+            <summary>Colors</summary>
+            <div class="color-rows" id="colorRows"></div>
+            <label class="check"><input type="checkbox" data-bind="colors.spineMatch"> Spines use the main colors</label>
+            <div class="color-rows" id="spineColorRows" data-show-if="colors.spineMatch=false"></div>
+          </details>
 
-          <h3>Background</h3>
-          <label>Style
-            <select data-bind="background.mode">
-              <option value="solid">Solid color</option>
-              <option value="gradient">Gradient (background → gradient end)</option>
-              <option value="art">Blurred artwork</option>
-            </select>
-          </label>
-          <label class="range" data-show-if="background.mode=art">Color overlay
-            <input type="range" min="0" max="1" step="0.05" data-bind="background.overlay">
-            <output data-for="background.overlay" data-digits="2"></output>
-          </label>
-
-          <h3>Fonts</h3>
-          <div class="field"><span class="field-label">Title font</span><div class="font-picker" data-font-path="fonts.title.family"></div></div>
-          <div class="grid2">
-            <label>Weight
-              <select data-bind="fonts.title.weight" data-type="number">
-                <option value="400">Regular</option>
-                <option value="700">Bold</option>
-                <option value="900">Black</option>
+          <details class="section" data-section="style-background" open>
+            <summary>Background</summary>
+            <label>Style
+              <select data-bind="background.mode">
+                <option value="solid">Solid color</option>
+                <option value="gradient">Gradient (background → gradient end)</option>
+                <option value="art">Blurred artwork</option>
               </select>
             </label>
-            <label class="check"><input type="checkbox" data-bind="fonts.title.uppercase"> Uppercase</label>
-          </div>
-          <label class="range">Letter spacing
-            <input type="range" min="-0.05" max="0.4" step="0.01" data-bind="fonts.title.spacing">
-            <output data-for="fonts.title.spacing" data-digits="2" data-unit=" em"></output>
-          </label>
-          <div class="field"><span class="field-label">Text font</span><div class="font-picker" data-font-path="fonts.body.family"></div></div>
-          <label>Weight
-            <select data-bind="fonts.body.weight" data-type="number">
-              <option value="400">Regular</option>
-              <option value="700">Bold</option>
-            </select>
-          </label>
-          <p class="hint">Hover over a font and scroll to try the fonts one by one.</p>
-          <div class="btn-row">
-            <button type="button" id="btnLoadFont">Load font file…</button>
-            <button type="button" id="btnSystemFonts">Add system fonts</button>
-          </div>
+            <label class="range" data-show-if="background.mode=art">Color overlay
+              <input type="range" min="0" max="1" step="0.05" data-bind="background.overlay">
+              <output data-for="background.overlay" data-digits="2"></output>
+            </label>
+          </details>
 
-          <h3>Text sizes</h3>
-          <label class="range">Title
-            <input type="range" min="10" max="40" step="0.5" data-bind="sizes.title">
-            <output data-for="sizes.title" data-unit=" pt"></output>
-          </label>
-          <label class="range">Tracklist (max)
-            <input type="range" min="5" max="14" step="0.25" data-bind="sizes.tracks">
-            <output data-for="sizes.tracks" data-unit=" pt" data-digits="2"></output>
-          </label>
-          <label class="range">Credits (max)
-            <input type="range" min="4" max="10" step="0.25" data-bind="sizes.info">
-            <output data-for="sizes.info" data-unit=" pt" data-digits="2"></output>
-          </label>
-          <label class="range">Spine (max)
-            <input type="range" min="5" max="14" step="0.25" data-bind="sizes.spine">
-            <output data-for="sizes.spine" data-unit=" pt" data-digits="2"></output>
-          </label>
-          <p class="hint">Text that does not fit shrinks automatically.</p>
+          <details class="section" data-section="style-fonts" open>
+            <summary>Fonts</summary>
+            <div class="field"><span class="field-label">Title font</span><div class="font-picker" data-font-path="fonts.title.family"></div></div>
+            <div class="grid2">
+              <label>Weight
+                <select data-bind="fonts.title.weight" data-type="number">
+                  <option value="400">Regular</option>
+                  <option value="700">Bold</option>
+                  <option value="900">Black</option>
+                </select>
+              </label>
+              <label class="check"><input type="checkbox" data-bind="fonts.title.uppercase"> Uppercase</label>
+            </div>
+            <label class="range">Letter spacing
+              <input type="range" min="-0.05" max="0.4" step="0.01" data-bind="fonts.title.spacing">
+              <output data-for="fonts.title.spacing" data-digits="2" data-unit=" em"></output>
+            </label>
+            <div class="field"><span class="field-label">Text font</span><div class="font-picker" data-font-path="fonts.body.family"></div></div>
+            <label>Weight
+              <select data-bind="fonts.body.weight" data-type="number">
+                <option value="400">Regular</option>
+                <option value="700">Bold</option>
+              </select>
+            </label>
+            <p class="hint">Hover over a font and scroll to try the fonts one by one.</p>
+            <div class="btn-row">
+              <button type="button" id="btnLoadFont" class="small">Load font file…</button>
+              <button type="button" id="btnSystemFonts" class="small">Add system fonts</button>
+            </div>
+          </details>
+
+          <details class="section" data-section="style-sizes">
+            <summary>Text sizes</summary>
+            <label class="range">Title
+              <input type="range" min="10" max="40" step="0.5" data-bind="sizes.title">
+              <output data-for="sizes.title" data-unit=" pt"></output>
+            </label>
+            <label class="range">Tracklist (max)
+              <input type="range" min="5" max="14" step="0.25" data-bind="sizes.tracks">
+              <output data-for="sizes.tracks" data-unit=" pt" data-digits="2"></output>
+            </label>
+            <label class="range">Credits (max)
+              <input type="range" min="4" max="10" step="0.25" data-bind="sizes.info">
+              <output data-for="sizes.info" data-unit=" pt" data-digits="2"></output>
+            </label>
+            <label class="range">Spine (max)
+              <input type="range" min="5" max="14" step="0.25" data-bind="sizes.spine">
+              <output data-for="sizes.spine" data-unit=" pt" data-digits="2"></output>
+            </label>
+            <p class="hint">Text that does not fit shrinks automatically.</p>
+          </details>
         </section>
 
         <!-- Images -->
-        <section class="side-panel" data-panel="images">
-          <p class="panel-intro">Images for the whole album. To give a single cover its own image, use the Layout tab.</p>
+        <section class="side-panel" data-panel="images" role="tabpanel">
+          <header class="panel-head"><h2>Images</h2><p>Images for the whole album. To give a single cover its own image, use Layout.</p></header>
           <h3>Album cover</h3>
           <div class="image-card">
             <div class="thumb" id="artThumb"></div>
             <div class="btn-col">
               <button type="button" data-action="load-art">Load image…</button>
               <button type="button" id="btnExtractColors">Extract colors again</button>
-              <button type="button" id="btnRemoveArt" class="danger">Remove</button>
+              <button type="button" id="btnRemoveArt" class="ghost danger">Remove</button>
             </div>
           </div>
           <p class="hint" id="artInfo"></p>
@@ -238,7 +273,7 @@
             <div class="btn-col">
               <button type="button" id="btnLoadLogo">Load image…</button>
               <button type="button" id="btnDiscogsLogo">From Discogs label</button>
-              <button type="button" id="btnRemoveLogo" class="danger">Remove</button>
+              <button type="button" id="btnRemoveLogo" class="ghost danger">Remove</button>
             </div>
           </div>
           <label class="check"><input type="checkbox" data-bind="images.logoTint"> Draw the logo in the text color</label>
@@ -246,8 +281,8 @@
         </section>
 
         <!-- Layout: settings of the cover shown in the preview -->
-        <section class="side-panel" data-panel="layout">
-          <p class="panel-intro">Layout of the <strong data-cover-name></strong>. Click any text, image or barcode in the preview to move, resize or turn it.</p>
+        <section class="side-panel" data-panel="layout" role="tabpanel">
+          <header class="panel-head"><h2>Layout <span class="badge" data-cover-name></span></h2><p>Click any text, image or barcode in the preview to move, resize or turn it.</p></header>
 
           <div data-only-template="insert">
             <details class="section" data-section="insert-layout" open>
@@ -412,10 +447,10 @@
                 <input type="range" min="0" max="1" step="0.01" data-bind="layout.$kind.art.opacity">
                 <output data-for="layout.$kind.art.opacity" data-digits="2"></output>
               </label>
-              <p class="hint">Drag the image in the preview to choose which part shows. Parts outside the frame are hidden, not cut off. Lower the opacity to let the background color show through.</p>
+              <p class="hint">Drag the image in the preview to choose which part shows. Lower the opacity to let the background color show through.</p>
               <div class="btn-row">
-                <button type="button" id="btnResetArt">Reset position</button>
-                <button type="button" id="btnArtToAll" title="Use the same fit, zoom, position and opacity on every cover">Same on all covers</button>
+                <button type="button" id="btnResetArt" class="small">Reset position</button>
+                <button type="button" id="btnArtToAll" class="small" title="Use the same fit, zoom, position and opacity on every cover">Same on all covers</button>
               </div>
             </div>
           </details>
@@ -423,7 +458,7 @@
           <details class="section" data-section="positions" open>
             <summary>Moved items</summary>
             <p class="hint" id="movedSummary"></p>
-            <button type="button" id="btnResetPositions">Put everything back</button>
+            <button type="button" id="btnResetPositions" class="small">Put everything back</button>
           </details>
 
           <details class="section" data-section="case-size" data-only-template="insert tray jcard">
@@ -453,131 +488,165 @@
               </div>
               <p class="hint">Front: the width of the case front. Spine: the depth of the case. Height: the inside height of the case.</p>
             </div>
-            <p class="notice small">Everything about 4 % too small? Then the printer scaled the page. Print the ruler page (Print tab) before changing sizes.</p>
+            <p class="notice small">Everything about 4 % too small? Then the printer scaled the page. Print the ruler page (Print step) before changing sizes.</p>
             <div class="btn-row">
-              <button type="button" data-size-action="save">Use for new projects</button>
-              <button type="button" data-size-action="reset">Standard size</button>
+              <button type="button" data-size-action="save" class="small">Use for new projects</button>
+              <button type="button" data-size-action="reset" class="small">Standard size</button>
             </div>
           </details>
         </section>
 
         <!-- Print -->
-        <section class="side-panel" data-panel="export">
+        <section class="side-panel" data-panel="export" role="tabpanel">
+          <header class="panel-head"><h2>Print</h2><p>The preview shows the actual sheets.</p></header>
           <h3>On this print</h3>
           <div class="job-list" id="jobList"></div>
           <div class="btn-row">
-            <button type="button" id="btnAddProjects">Add saved projects…</button>
+            <button type="button" id="btnAddProjects" class="small"><svg class="ico"><use href="#i-plus"/></svg>Add saved projects…</button>
           </div>
           <p class="hint" id="jobHint"></p>
 
-          <h3>Paper</h3>
-          <div class="grid2">
-            <label>Size
-              <select data-bind="export.paper">
-                <option value="A4">A4</option>
-                <option value="Letter">US Letter</option>
-                <option value="A3">A3</option>
+          <details class="section" data-section="print-paper" open>
+            <summary>Paper</summary>
+            <div class="grid2">
+              <label>Size
+                <select data-bind="export.paper">
+                  <option value="A4">A4</option>
+                  <option value="Letter">US Letter</option>
+                  <option value="A3">A3</option>
+                </select>
+              </label>
+              <label>Bleed
+                <select data-bind="export.bleed" data-type="number">
+                  <option value="0">None</option>
+                  <option value="1">1 mm</option>
+                  <option value="2">2 mm</option>
+                  <option value="3">3 mm</option>
+                </select>
+              </label>
+            </div>
+            <label class="check"><input type="checkbox" data-bind="export.cropMarks"> Crop marks</label>
+            <label class="check"><input type="checkbox" data-bind="export.foldMarks"> Fold marks</label>
+            <label class="check"><input type="checkbox" data-bind="export.foldGuides"> Dashed fold lines on the artwork</label>
+          </details>
+
+          <details class="section" data-section="print-labels" id="labelPrintOptions" open>
+            <summary>CD labels</summary>
+            <label>Print labels on
+              <select data-bind="export.labelSheet">
+                <option value="herma5115">HERMA 5115 label sheets (2 per A4)</option>
+                <option value="plain">Plain paper (cut out by hand)</option>
               </select>
             </label>
-            <label>Bleed
-              <select data-bind="export.bleed" data-type="number">
-                <option value="0">None</option>
-                <option value="1">1 mm</option>
-                <option value="2">2 mm</option>
-                <option value="3">3 mm</option>
+            <label data-show-if="export.labelSheet=herma5115">Start at label
+              <select data-bind="export.startSlot" data-type="number">
+                <option value="1">1 (top)</option>
+                <option value="2">2 (bottom, for a half-used sheet)</option>
               </select>
             </label>
-          </div>
-          <label class="check"><input type="checkbox" data-bind="export.cropMarks"> Crop marks</label>
-          <label class="check"><input type="checkbox" data-bind="export.foldMarks"> Fold marks</label>
-          <label class="check"><input type="checkbox" data-bind="export.foldGuides"> Dashed fold lines on the artwork</label>
+            <label class="check" data-show-if="export.labelSheet=plain"><input type="checkbox" data-bind="export.cutLines"> Cut lines around the disc and the hole</label>
+          </details>
 
-          <div id="labelPrintOptions">
-          <h3>CD labels</h3>
-          <label>Print labels on
-            <select data-bind="export.labelSheet">
-              <option value="herma5115">HERMA 5115 label sheets (2 per A4)</option>
-              <option value="plain">Plain paper (cut out by hand)</option>
-            </select>
-          </label>
-          <label data-show-if="export.labelSheet=herma5115">Start at label
-            <select data-bind="export.startSlot" data-type="number">
-              <option value="1">1 (top)</option>
-              <option value="2">2 (bottom, for a half-used sheet)</option>
-            </select>
-          </label>
-          <label class="check" data-show-if="export.labelSheet=plain"><input type="checkbox" data-bind="export.cutLines"> Cut lines around the disc and the hole</label>
-          </div>
+          <details class="section" data-section="print-printer" open>
+            <summary>Printer</summary>
+            <label>Printer
+              <select id="printerSelect"><option value="">Loading printers…</option></select>
+            </label>
+            <div class="grid2">
+              <label>Copies <input type="number" id="printCopies" min="1" max="99" value="1"></label>
+              <label class="check"><input type="checkbox" id="printSystemDialog"> System print dialog</label>
+            </div>
+            <p class="hint">Direct printing switches scaling off, so covers come out at their real size. In the system dialog, choose "Actual size" yourself. Jobs with HERMA label sheets print the plain pages first, then ask you to load the label sheets.</p>
+          </details>
 
-          <h3>PDF</h3>
-          <label class="check"><input type="checkbox" data-bind="export.openAfter"> Open the PDF after export</label>
-          <button type="button" class="wide" data-action="export">Export PDF…</button>
-
-          <h3>Print directly</h3>
-          <label>Printer
-            <select id="printerSelect"><option value="">Loading printers…</option></select>
-          </label>
-          <div class="grid2">
-            <label>Copies <input type="number" id="printCopies" min="1" max="99" value="1"></label>
-            <label class="check"><input type="checkbox" id="printSystemDialog"> System print dialog</label>
-          </div>
-          <details class="calibration">
+          <details class="section calibration" data-section="print-calibration">
             <summary>Printer alignment and scale test</summary>
             <p class="hint">Print the ruler page and measure it. The rulers and the 100 mm square must come out at exactly their size. If they are smaller, something scaled the page.</p>
             <div class="btn-row">
-              <button type="button" id="btnRulerPrint">Print ruler page</button>
-              <button type="button" id="btnRulerPdf">Ruler page as PDF…</button>
+              <button type="button" id="btnRulerPrint" class="small">Print ruler page</button>
+              <button type="button" id="btnRulerPdf" class="small">Ruler page as PDF…</button>
             </div>
             <p class="hint">If prints land slightly off the label sheet, shift them here. Positive values move the print right and down. The shift applies to direct printing only; exported PDFs stay exact.</p>
             <div class="grid2">
               <label>Shift right (mm) <input type="number" step="0.1" min="-20" max="20" id="printOffsetX"></label>
               <label>Shift down (mm) <input type="number" step="0.1" min="-20" max="20" id="printOffsetY"></label>
             </div>
-            <button type="button" id="btnTestPrint">Print outlines only (test on plain paper)</button>
+            <button type="button" id="btnTestPrint" class="small">Print outlines only (test on plain paper)</button>
           </details>
-          <button type="button" class="primary wide" data-action="print">Print…</button>
-          <p class="hint">Direct printing sends the pages to the printer at 100 % with scaling switched off, so covers and labels come out at their real size. With the system print dialog, choose "Actual size" or scaling "None" yourself. When the job mixes covers and HERMA label sheets, the app prints the plain pages first and then asks you to load the label sheets.</p>
+
+          <footer class="panel-footer">
+            <label class="check"><input type="checkbox" data-bind="export.openAfter"> Open the PDF after export</label>
+            <div class="footer-buttons">
+              <button type="button" data-action="export" title="Export PDF (Ctrl+E)"><svg class="ico"><use href="#i-download"/></svg>Export PDF…</button>
+              <button type="button" class="primary" data-action="print" title="Print (Ctrl+P)"><svg class="ico"><use href="#i-print"/></svg>Print…</button>
+            </div>
+          </footer>
         </section>
       </div>
     </aside>
 
     <section class="workspace">
-      <div class="preview-bar">
+      <div class="canvas-bar">
+        <div class="segmented format-switch" id="formatSwitch" title="What this project is for" aria-label="Project type">
+          <button type="button" data-set-format="cd"><svg class="ico"><use href="#i-disc"/></svg>CD</button>
+          <button type="button" data-set-format="tape"><svg class="ico"><use href="#i-tape"/></svg>Tape</button>
+        </div>
+        <nav class="segmented template-tabs" id="templateTabs" aria-label="Cover">
+          <button type="button" data-template="insert" data-for-format="cd">Insert</button>
+          <button type="button" data-template="tray" data-for-format="cd">Tray Card</button>
+          <button type="button" data-template="label" data-for-format="cd">Disc Label</button>
+          <button type="button" data-template="jcard" data-for-format="tape">J-Card</button>
+        </nav>
+        <span class="spacer"></span>
         <span id="sheetInfo" class="sheet-info"></span>
-        <div class="item-bar" id="itemBar" hidden>
+      </div>
+
+      <div class="canvas">
+        <div class="preview" id="preview">
+          <div class="preview-stage" id="previewStage"></div>
+          <div class="empty-hint" id="emptyHint" hidden>
+            <svg class="ico empty-icon"><use href="#i-disc"/></svg>
+            <strong>Start a new cover</strong>
+            <p>Drop an image here, or start with:</p>
+            <div class="empty-actions">
+              <button type="button" class="primary" data-action="go-import"><svg class="ico"><use href="#i-search"/></svg>Search an album</button>
+              <button type="button" data-action="load-art"><svg class="ico"><use href="#i-image"/></svg>Load cover image…</button>
+              <button type="button" data-action="go-text"><svg class="ico"><use href="#i-text"/></svg>Type artist and album</button>
+            </div>
+          </div>
+          <div class="drop-hint">Drop an image to use it as cover art</div>
+        </div>
+
+        <div class="item-bar floating" id="itemBar" hidden>
           <strong id="itemName"></strong>
           <span class="item-group" title="Size (+ and − keys)">
-            <button type="button" class="icon" data-item-act="smaller" aria-label="Smaller">−</button>
+            <button type="button" class="icon ghost" data-item-act="smaller" aria-label="Smaller"><svg class="ico"><use href="#i-minus"/></svg></button>
             <output id="itemScale"></output>
-            <button type="button" class="icon" data-item-act="bigger" aria-label="Bigger">+</button>
+            <button type="button" class="icon ghost" data-item-act="bigger" aria-label="Bigger"><svg class="ico"><use href="#i-plus"/></svg></button>
           </span>
           <span class="item-group" title="Turn (hold Shift for 1° steps)">
-            <button type="button" class="icon" data-item-act="ccw" aria-label="Turn left">⟲</button>
+            <button type="button" class="icon ghost" data-item-act="ccw" aria-label="Turn left"><svg class="ico"><use href="#i-ccw"/></svg></button>
             <output id="itemRotate"></output>
-            <button type="button" class="icon" data-item-act="cw" aria-label="Turn right">⟳</button>
+            <button type="button" class="icon ghost" data-item-act="cw" aria-label="Turn right"><svg class="ico"><use href="#i-cw"/></svg></button>
           </span>
-          <button type="button" data-item-act="reset">Reset</button>
-          <button type="button" class="icon" data-item-act="done" title="Done (Esc)" aria-label="Done">✓</button>
+          <button type="button" class="small ghost" data-item-act="reset">Reset</button>
+          <button type="button" class="icon primary" data-item-act="done" title="Done (Esc)" aria-label="Done"><svg class="ico"><use href="#i-check"/></svg></button>
         </div>
-        <span class="spacer"></span>
-        <span class="muted arrange-hint" id="arrangeHint">Click an item to move it</span>
-        <label class="check" id="guidesToggle"><input type="checkbox" id="toggleGuides" checked> Guides</label>
-        <select id="zoomSelect" title="Zoom">
-          <option value="fit">Fit</option>
-          <option value="1">100 %</option>
-          <option value="1.5">150 %</option>
-          <option value="2">200 %</option>
-        </select>
-      </div>
-      <div class="preview" id="preview">
-        <div class="preview-stage" id="previewStage"></div>
-        <div class="empty-hint" id="emptyHint" hidden>
-          <strong>Start a new cover</strong>
-          Search an album in the Import tab, drop a cover image here, or type the artist and album in the Text tab.
+
+        <span class="floating canvas-hint" id="arrangeHint">Click an item to move it</span>
+
+        <div class="floating canvas-tools">
+          <label class="toggle" id="guidesToggle" title="Show fold lines and safe areas"><input type="checkbox" id="toggleGuides" checked><span>Guides</span></label>
+          <span class="sep"></span>
+          <select id="zoomSelect" title="Zoom" aria-label="Zoom">
+            <option value="fit">Fit</option>
+            <option value="1">100 %</option>
+            <option value="1.5">150 %</option>
+            <option value="2">200 %</option>
+          </select>
         </div>
-        <div class="drop-hint">Drop an image to use it as cover art</div>
       </div>
-      <div class="warnings" id="warnings"></div>
+      <div class="warnings" id="warnings" role="status"></div>
     </section>
   </div>
 
@@ -590,21 +659,14 @@
   <dialog id="settingsDialog">
     <form method="dialog" id="settingsForm">
       <h2>Settings</h2>
-      <label>GitHub access token (optional, for update checks)
-        <input type="password" id="setGithubToken" autocomplete="off" spellcheck="false">
-      </label>
-      <p class="hint">
-        Update checks work without a token. GitHub allows 60 checks per hour without one, which is plenty for normal use. A
-        <a href="#" data-external="https://github.com/settings/personal-access-tokens/new">fine-grained token</a>
-        with public read-only access raises the limit. It is stored like the Discogs token and is only sent to api.github.com.
-      </p>
-      <label class="check" id="clearGithubRow"><input type="checkbox" id="setClearGithub"> Remove the stored GitHub token</label>
+
+      <h3>Album sources</h3>
       <label>Discogs personal access token
         <input type="password" id="setToken" autocomplete="off" spellcheck="false">
       </label>
       <p class="hint">
         Create one at <a href="#" data-external="https://www.discogs.com/settings/developers">discogs.com/settings/developers</a> ("Generate new token").
-        The token stays on this computer and is encrypted with the system keyring when one is available.
+        Tokens stay on this computer and are encrypted with the system keyring when one is available.
       </p>
       <label class="check" id="clearTokenRow"><input type="checkbox" id="setClearToken"> Remove the stored token</label>
       <div class="grid2">
@@ -617,33 +679,50 @@
       </div>
       <p class="hint">
         Create an app at <a href="#" data-external="https://developer.spotify.com/dashboard">developer.spotify.com/dashboard</a> (any redirect URI, "Web API" checked) and copy its Client ID and Client Secret.
-        Spotify requires the app owner to have Premium. Both values are stored like the Discogs token.
+        Spotify requires the app owner to have Premium.
       </p>
       <label class="check" id="clearSpotifyRow"><input type="checkbox" id="setClearSpotify"> Remove the stored Spotify credentials</label>
+      <label>Store country (Apple Music, Spotify)
+        <input id="setCountry" maxlength="2" placeholder="DE" autocomplete="off">
+      </label>
+
+      <h3>New projects</h3>
       <div class="grid2">
-        <label>Store country (Apple Music, Spotify)
-          <input id="setCountry" maxlength="2" placeholder="DE" autocomplete="off">
-        </label>
-        <label>Paper for new projects
+        <label>Paper
           <select id="setPaper">
             <option value="A4">A4</option>
             <option value="Letter">US Letter</option>
           </select>
         </label>
+        <label>Largest cover art size
+          <select id="setMaxArt">
+            <option value="1600">1600 px</option>
+            <option value="2400">2400 px (about 500 dpi)</option>
+            <option value="3000">3000 px</option>
+          </select>
+        </label>
       </div>
-      <label>Largest cover art size
-        <select id="setMaxArt">
-          <option value="1600">1600 px</option>
-          <option value="2400">2400 px (about 500 dpi on a CD insert)</option>
-          <option value="3000">3000 px</option>
-        </select>
-      </label>
       <label class="check"><input type="checkbox" id="setAutoColors"> Apply a color scheme when new cover art is loaded</label>
+
+      <h3>Updates</h3>
       <div class="about">
         <div>Version <strong id="aboutVersion">…</strong></div>
-        <div id="updateStatus" class="hint"></div>
-        <button type="button" id="btnCheckUpdate">Check for updates</button>
+        <div id="updateStatus" class="hint" aria-live="polite"></div>
+        <button type="button" id="btnCheckUpdate" class="small">Check for updates</button>
       </div>
+      <details class="disclosure">
+        <summary>GitHub access token (optional)</summary>
+        <label>Token
+          <input type="password" id="setGithubToken" autocomplete="off" spellcheck="false">
+        </label>
+        <p class="hint">
+          Update checks work without a token. GitHub allows 60 checks per hour without one, which is plenty for normal use. A
+          <a href="#" data-external="https://github.com/settings/personal-access-tokens/new">fine-grained token</a>
+          with public read-only access raises the limit. It is stored like the Discogs token and is only sent to api.github.com.
+        </p>
+        <label class="check" id="clearGithubRow"><input type="checkbox" id="setClearGithub"> Remove the stored GitHub token</label>
+      </details>
+
       <div class="dialog-buttons">
         <button type="button" data-close-dialog>Cancel</button>
         <button value="save" class="primary">Save</button>
