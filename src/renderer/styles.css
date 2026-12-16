@@ -692,6 +692,10 @@ input[type='checkbox'] {
   align-items: center;
 }
 
+.color-row:has(.pick-screen) {
+  grid-template-columns: 96px 34px 26px 1fr;
+}
+
 .color-row input[type='color'] {
   width: 34px;
   height: 26px;
@@ -699,6 +703,20 @@ input[type='checkbox'] {
   border: 1px solid var(--ui-border);
   border-radius: 5px;
   background: none;
+}
+
+.color-row .pick-screen {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 5px;
+  color: var(--ui-muted);
+}
+
+.color-row .pick-screen:hover:not(:disabled) {
+  color: var(--ui-text);
 }
 
 .chips {
