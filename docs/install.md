@@ -58,7 +58,7 @@ To run the app on other Macs, sign and notarize it with an Apple Developer accou
 
 Settings shows the installed version and whether a newer GitHub release exists, with a link to its release page. **Check for updates** asks again. Otherwise the app caches the answer for 30 minutes. It downloads and installs nothing.
 
-The repository is private, so GitHub hides its releases from anonymous requests. Create a [fine-grained personal access token](https://github.com/settings/personal-access-tokens/new) limited to `simonhoellein/inlay` with the read-only repository permission **Contents**, paste it into Settings and save. The app stores and encrypts it like the Discogs token and only sends it to `api.github.com`. Without a token, Settings says so instead of guessing. A token that GitHub rejects or that cannot see the repository gets its own message.
+Checks need no account. Without a token GitHub allows 60 requests per hour, and Settings says so if that runs out. A [fine-grained personal access token](https://github.com/settings/personal-access-tokens/new) with read-only access to public repositories raises the limit. Paste it into Settings and save. The app stores and encrypts it like the Discogs token and only sends it to `api.github.com`. If GitHub rejects a stored token, Settings shows a message for that.
 
 ## Taskbar icon on Linux
 

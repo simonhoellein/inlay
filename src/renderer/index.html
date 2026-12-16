@@ -590,14 +590,13 @@
   <dialog id="settingsDialog">
     <form method="dialog" id="settingsForm">
       <h2>Settings</h2>
-      <label>GitHub access token (for update checks)
+      <label>GitHub access token (optional, for update checks)
         <input type="password" id="setGithubToken" autocomplete="off" spellcheck="false">
       </label>
       <p class="hint">
-        The release repository is private, so checking for new versions needs a token. Create a
+        Update checks work without a token. GitHub allows 60 checks per hour without one, which is plenty for normal use. A
         <a href="#" data-external="https://github.com/settings/personal-access-tokens/new">fine-grained token</a>
-        for the repository simonhoellein/inlay with the read-only permission "Contents".
-        It is stored like the Discogs token and is only sent to api.github.com.
+        with public read-only access raises the limit. It is stored like the Discogs token and is only sent to api.github.com.
       </p>
       <label class="check" id="clearGithubRow"><input type="checkbox" id="setClearGithub"> Remove the stored GitHub token</label>
       <label>Discogs personal access token

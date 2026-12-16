@@ -610,7 +610,9 @@ async function checkUpdate(force) {
     } else if (info.status === 'none') {
       status.textContent = 'No release has been published on GitHub yet.';
     } else if (info.status === 'needsToken') {
-      status.textContent = 'Add a GitHub token above and save to check for new releases. The repository is private.';
+      status.textContent = 'GitHub does not show simonhoellein/inlay without a token. Add one above and save.';
+    } else if (info.status === 'rateLimited') {
+      status.textContent = 'GitHub limits checks without a token to 60 per hour. Try again later, or add a token above.';
     } else if (info.status === 'badToken') {
       status.classList.add('update-behind');
       status.textContent = 'GitHub rejected the stored token. It may have expired or been revoked.';
