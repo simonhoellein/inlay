@@ -8,7 +8,7 @@ Discogs answers every API request with "401 Unauthorized" unless it carries a to
 
 1. Log in at [discogs.com](https://www.discogs.com/settings/developers) and open **Settings → Developers**.
 2. Click **Generate new token** and copy it.
-3. In Inlay, open **Settings** (gear icon) and paste the token.
+3. In Inlay, open **Settings** (the sliders icon in the top bar) and paste the token.
 
 The app stores the token in `settings.json` in its user data folder (`~/.config/Inlay` on Linux). When the system keyring is available (KWallet, GNOME Keyring, macOS Keychain), Electron's `safeStorage` encrypts it. The editor window never receives the token. Only the main process sends it to Discogs.
 
