@@ -663,6 +663,11 @@ dialog label.check {
   align-items: end;
 }
 
+/* Rows with a validation hint under one input line up at the top instead. */
+.grid2:has(.field-state) {
+  align-items: start;
+}
+
 .grid2 label.check {
   min-height: var(--control-h);
 }
