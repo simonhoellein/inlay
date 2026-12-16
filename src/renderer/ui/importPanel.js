@@ -266,7 +266,10 @@ export function initImportPanel(app) {
       }
     }
     mode = 'all';
-    app.toast(`Imported "${release.album}" from ${SOURCE_LABELS[release.source]}`, 'success');
+    const next = chosen.cover && store.get().palette.length
+      ? { label: 'Choose colors', run: () => app.showPanel('style') }
+      : { label: 'Check the text', run: () => app.showPanel('text') };
+    app.toast(`Imported "${release.album}" from ${SOURCE_LABELS[release.source]}`, 'success', next);
   }
 
   picker.addEventListener('click', (e) => {

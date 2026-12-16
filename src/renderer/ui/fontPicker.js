@@ -162,9 +162,11 @@ export function initFontPickers(app) {
     if (!popup.owner) return;
     const { button } = popup.owner;
     button.classList.remove('open');
+    const hadFocus = popup.node.contains(document.activeElement);
     popup.node.hidden = true;
     popup.owner = null;
     if (focusButton) button.focus();
+    else if (hadFocus) document.activeElement.blur();
   }
 
   function choose(family) {
@@ -195,6 +197,8 @@ export function initFontPickers(app) {
     if (popup.owner && !popup.node.contains(e.target) && !popup.owner.button.contains(e.target)) closePopup();
   });
   window.addEventListener('resize', () => closePopup());
+  // The pickers live in the Style step, so leaving it dismisses an open popup.
+  app.on('panel', () => closePopup());
   document.getElementById('panels').addEventListener('scroll', () => closePopup(), true);
 
   return {

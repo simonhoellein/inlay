@@ -39,12 +39,27 @@ let renderToken = 0;
 let renderQueued = false;
 let autosaveTimer = null;
 
-function toast(message, type = 'info') {
+// An optional action ({ label, run }) adds a button that leads to the next step.
+function toast(message, type = 'info', action = null) {
   const node = document.createElement('div');
   node.className = `toast ${type}`;
-  node.textContent = message;
+  node.setAttribute('role', type === 'error' ? 'alert' : 'status');
+  const text = document.createElement('span');
+  text.textContent = message;
+  node.append(text);
+  if (action) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'small';
+    button.textContent = action.label;
+    button.addEventListener('click', () => {
+      node.remove();
+      action.run();
+    });
+    node.append(button);
+  }
   $('toasts').append(node);
-  setTimeout(() => node.remove(), type === 'error' ? 8000 : 4500);
+  setTimeout(() => node.remove(), type === 'error' ? 8000 : action ? 7000 : 4500);
 }
 
 let settings = await api.getSettings().catch(() => ({ paper: 'A4', autoColors: true, maxArtPx: 2400 }));
@@ -191,11 +206,19 @@ function updateTemplateUi() {
 function showPanel(name) {
   const modeChanged = (ui.panel === 'export') !== (name === 'export');
   ui.panel = name;
-  for (const b of $('sideTabs').querySelectorAll('button')) b.classList.toggle('active', b.dataset.panel === name);
+  document.body.dataset.panel = name;
+  for (const b of $('sideTabs').querySelectorAll('button')) {
+    const active = b.dataset.panel === name;
+    b.classList.toggle('active', active);
+    b.setAttribute('aria-selected', String(active));
+    // Only the active step is in the tab order; the arrow keys move between steps.
+    b.tabIndex = active ? 0 : -1;
+  }
   for (const p of $('panels').querySelectorAll('.side-panel')) p.classList.toggle('active', p.dataset.panel === name);
   if (name === 'export') exportPanel.onShow();
   listeners.panel.forEach((fn) => fn(name));
   if (modeChanged) scheduleRender();
+  scheduleAutosave();
 }
 
 function showTemplate(kind) {
@@ -212,10 +235,18 @@ function showTemplate(kind) {
 
 $('sideTabs').addEventListener('click', (e) => {
   const b = e.target.closest('button[data-panel]');
-  if (b) {
-    showPanel(b.dataset.panel);
-    scheduleAutosave();
-  }
+  if (b) showPanel(b.dataset.panel);
+});
+$('sideTabs').addEventListener('keydown', (e) => {
+  const tabs = [...$('sideTabs').querySelectorAll('button[data-panel]')];
+  const index = tabs.indexOf(document.activeElement);
+  if (index < 0) return;
+  const next = { ArrowDown: index + 1, ArrowUp: index - 1, Home: 0, End: tabs.length - 1 }[e.key];
+  if (next === undefined) return;
+  e.preventDefault();
+  const tab = tabs[(next + tabs.length) % tabs.length];
+  showPanel(tab.dataset.panel);
+  tab.focus();
 });
 $('templateTabs').addEventListener('click', (e) => {
   const b = e.target.closest('button[data-template]');
@@ -261,7 +292,8 @@ function fitScale(w, h, across = 1) {
   if (ui.zoom !== 'fit') return Number(ui.zoom);
   const box = preview.getBoundingClientRect();
   const extra = across > 1 ? 40 : 0;
-  return Math.max(0.1, Math.min((box.width - 80 - extra) / (w * across), (box.height - 80 - extra) / h));
+  // The vertical margin leaves room for the floating item bar and canvas controls.
+  return Math.max(0.1, Math.min((box.width - 80 - extra) / (w * across), (box.height - 128 - extra) / h));
 }
 
 function scaleFrames() {
@@ -410,6 +442,11 @@ window.addEventListener('beforeunload', () => {
 function updateTitle() {
   const name = projectTitle(store.get());
   document.title = `${ui.dirty ? '• ' : ''}${name} – Inlay`;
+  const state = document.createElement('span');
+  state.className = `state${ui.dirty ? ' dirty' : ''}`;
+  state.textContent = ui.dirty ? 'Edited' : ui.filePath ? 'Saved' : 'Autosaved';
+  $('projectName').replaceChildren(name, state);
+  $('projectName').title = ui.filePath || 'Not saved to a file yet. Inlay keeps an autosave.';
   $('btnUndo').disabled = !store.canUndo();
   $('btnRedo').disabled = !store.canRedo();
 }
@@ -484,10 +521,10 @@ function newProject() {
   showPanel('import');
 }
 
+// The first click opens the Print step with the sheet preview, the second one prints.
 function printFromToolbar() {
   if (ui.panel !== 'export') {
     showPanel('export');
-    toast('Check the sheet preview, then click Print… in the Print tab.');
     return;
   }
   exportPanel.print();
@@ -560,6 +597,7 @@ const settingsDialog = $('settingsDialog');
 
 function openSettings() {
   $('setGithubToken').value = '';
+  $('setGithubToken').closest('details').open = Boolean(settings.hasGithubToken);
   $('setGithubToken').placeholder = settings.hasGithubToken ? 'A token is stored. Paste a new one to replace it.' : 'Paste your token here';
   $('clearGithubRow').hidden = !settings.hasGithubToken;
   $('setClearGithub').checked = false;
@@ -583,6 +621,11 @@ function openSettings() {
 }
 
 let updateRun = 0;
+
+// The GitHub token sits in a collapsed section; update problems that a token can fix open it.
+function showTokenField() {
+  $('setGithubToken').closest('details').open = true;
+}
 
 async function checkUpdate(force) {
   const run = (updateRun += 1);
@@ -610,15 +653,19 @@ async function checkUpdate(force) {
     } else if (info.status === 'none') {
       status.textContent = 'No release has been published on GitHub yet.';
     } else if (info.status === 'needsToken') {
-      status.textContent = 'GitHub does not show simonhoellein/inlay without a token. Add one above and save.';
+      status.textContent = 'GitHub does not show simonhoellein/inlay without a token. Add one below and save.';
+      showTokenField();
     } else if (info.status === 'rateLimited') {
-      status.textContent = 'GitHub limits checks without a token to 60 per hour. Try again later, or add a token above.';
+      status.textContent = 'GitHub limits checks without a token to 60 per hour. Try again later, or add a token below.';
+      showTokenField();
     } else if (info.status === 'badToken') {
       status.classList.add('update-behind');
       status.textContent = 'GitHub rejected the stored token. It may have expired or been revoked.';
+      showTokenField();
     } else if (info.status === 'noAccess') {
       status.classList.add('update-behind');
       status.textContent = 'The stored token cannot read simonhoellein/inlay. Give it the "Contents" read permission for that repository.';
+      showTokenField();
     } else {
       status.textContent = `The latest release (${info.latest}) has no comparable version number.`;
     }
@@ -689,6 +736,14 @@ const actions = {
   },
   'load-art': () => $('artFile').click(),
   'paste-tracks': () => tracksPanel.openPasteDialog(),
+  'go-import': () => {
+    showPanel('import');
+    $('searchQuery').focus();
+  },
+  'go-text': () => {
+    showPanel('text');
+    document.querySelector('[data-bind="meta.artist"]').focus();
+  },
   export: () => exportPanel.exportPdf(),
   print: () => exportPanel.print(),
 };
@@ -718,16 +773,28 @@ document.addEventListener('click', (e) => {
 $('btnNew').addEventListener('click', newProject);
 $('btnOpen').addEventListener('click', openProject);
 $('btnSave').addEventListener('click', () => saveProject(false));
-$('btnExport').addEventListener('click', () => exportPanel.exportPdf());
 $('btnPrint').addEventListener('click', printFromToolbar);
 $('btnSettings').addEventListener('click', openSettings);
 $('btnUndo').addEventListener('click', () => store.undo());
 $('btnRedo').addEventListener('click', () => store.redo());
 
+const panelOrder = [...$('sideTabs').querySelectorAll('button[data-panel]')].map((b) => b.dataset.panel);
+
 document.addEventListener('keydown', (e) => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') {
     e.preventDefault();
     undoRedo('redo');
+  }
+  // Ctrl+1 … Ctrl+7 open the editing steps in the order of the side rail.
+  const step = /^Digit([1-9])$/.exec(e.code);
+  if (step && (e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && panelOrder[step[1] - 1]) {
+    e.preventDefault();
+    const name = panelOrder[step[1] - 1];
+    const changed = name !== ui.panel;
+    showPanel(name);
+    // Keep focus on the selected step, so the arrow keys continue from there. Typing in a
+    // field of the step that is already open stays undisturbed.
+    if (changed || $('sideTabs').contains(document.activeElement)) $(`tab-${name}`).focus();
   }
 });
 
