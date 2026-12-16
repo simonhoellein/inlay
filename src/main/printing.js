@@ -41,16 +41,19 @@ function runLp(args) {
 // CUPS queues default to print-scaling=auto, which shrinks a full-page PDF to the
 // printer's printable area (about 96 % with 4 mm margins). The PDF goes to CUPS with
 // scaling switched off and the paper size set, so every millimetre stays a millimetre.
+// The PDF goes into a fresh private folder: a predictable name directly in the shared
+// temp folder could be taken over by another user with a symlink.
 async function printWithCups(pdf, { printer, copies, pageSize }) {
-  const file = path.join(os.tmpdir(), `inlay-${process.pid}-${Date.now()}.pdf`);
-  await fs.writeFile(file, pdf, { mode: 0o600 });
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'inlay-print-'));
+  const file = path.join(dir, 'job.pdf');
   try {
+    await fs.writeFile(file, pdf, { mode: 0o600, flag: 'wx' });
     const args = ['-t', 'Inlay', '-n', String(clampCopies(copies)),
       '-o', 'print-scaling=none', '-o', `media=${PAGE_SIZES.has(pageSize) ? pageSize : 'A4'}`];
     if (printer) args.unshift('-d', printer);
     await runLp([...args, '--', file]);
   } finally {
-    await fs.rm(file, { force: true });
+    await fs.rm(dir, { recursive: true, force: true });
   }
 }
 
